@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Winterhouse | Player 1</title>
+<meta name="description" content="The 8-bit edition. John Winterhouse, quality engineer with 9+ years of experience. Squash a few bugs, then hire him.">
+<meta property="og:title" content="John Winterhouse | Player 1">
+<meta property="og:description" content="Quality engineer, 9+ years. Playable 8-bit résumé. Open to new roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12122b;
+  --bg2:#1b1b40;
+  --w:#fcfcfc;
+  --dim:#a8a8d0;
+  --red:#f83800;
+  --yel:#fcd800;
+  --grn:#00e060;
+  --blu:#3cbcfc;
+  --pix:"Press Start 2P",ui-monospace,monospace;
+  --body:"VT323",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--w);font-family:var(--body);font-size:1.45rem;line-height:1.25;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:100% 4px}
+a{color:var(--yel)}
+:focus-visible{outline:4px dashed var(--yel);outline-offset:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* HUD */
+.hud{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between;padding:16px 0;font-family:var(--pix);font-size:.62rem;line-height:1.8;color:var(--w)}
+.hud b{color:var(--yel);font-weight:400}
+.hud .ok{color:var(--grn)}
+
+/* title screen */
+.title{text-align:center;padding:48px 0 36px}
+.title h1{font-family:var(--pix);font-weight:400;font-size:clamp(1.3rem,4.6vw,2.7rem);line-height:1.5;margin:0 0 18px;color:var(--w);
+  text-shadow:4px 4px 0 var(--red),8px 8px 0 #000;letter-spacing:.02em}
+.title p.sub{font-size:1.8rem;color:var(--blu);margin:0 0 30px}
+.start{display:inline-block;font-family:var(--pix);font-size:.95rem;color:var(--bg);background:var(--yel);padding:16px 22px;text-decoration:none;
+  box-shadow:0 0 0 4px #000,6px 6px 0 4px #000;border:0;cursor:pointer}
+.start:hover{background:var(--w)}
+.start:active{transform:translate(4px,4px);box-shadow:0 0 0 4px #000,2px 2px 0 4px #000}
+.blink{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:.25}}
+.pitch{max-width:44ch;margin:30px auto 0;color:var(--dim);font-size:1.5rem}
+.pitch strong{color:var(--w);font-weight:400}
+
+/* game */
+.game{margin:20px 0 10px}
+.cab{background:#000;border:4px solid var(--w);box-shadow:0 0 0 4px #000,8px 8px 0 4px #000;padding:10px}
+.cab-top{display:flex;justify-content:space-between;font-family:var(--pix);font-size:.6rem;line-height:1.8;padding:4px 4px 10px;color:var(--w)}
+.cab-top b{color:var(--yel);font-weight:400}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#6b8cff;cursor:pointer}
+.cab-foot{padding:10px 4px 2px;color:var(--dim);font-size:1.2rem}
+
+/* sections */
+section{padding:56px 0 8px}
+h2{font-family:var(--pix);font-weight:400;font-size:clamp(.95rem,2.6vw,1.3rem);line-height:1.6;margin:0 0 8px;color:var(--yel)}
+.sub{color:var(--dim);margin:0 0 26px;font-size:1.5rem}
+.box{background:var(--bg2);border:4px solid var(--w);box-shadow:0 0 0 4px #000,6px 6px 0 4px #000;padding:20px}
+
+/* power-ups */
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.item{padding:0}
+.item .bar{height:12px}
+.item .in{padding:16px 18px 18px}
+.item b{display:block;font-family:var(--pix);font-weight:400;font-size:1.5rem;line-height:1.3;margin-bottom:12px}
+.item span{display:block;color:var(--w)}
+.item small{display:block;margin-top:10px;color:var(--dim);font-size:1.15rem}
+.c1 .bar{background:var(--red)} .c1 b{color:var(--red)}
+.c2 .bar{background:var(--yel)} .c2 b{color:var(--yel)}
+.c3 .bar{background:var(--grn)} .c3 b{color:var(--grn)}
+.c4 .bar{background:var(--blu)} .c4 b{color:var(--blu)}
+
+/* quests */
+.quest{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:10px 28px;margin-bottom:26px}
+.quest h3{font-family:var(--pix);font-weight:400;font-size:.8rem;line-height:1.7;margin:0 0 10px;color:var(--w)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+.tags li{list-style:none;font-size:1.15rem;color:var(--bg);background:var(--blu);padding:0 8px}
+.quest p{margin:0}
+.quest p strong{color:var(--yel);font-weight:400}
+.done{font-family:var(--pix);font-size:.55rem;color:var(--grn);display:block;margin-top:12px}
+
+/* worlds */
+.world{display:grid;grid-template-columns:110px minmax(0,1fr);gap:22px;margin-bottom:28px}
+.lvl{font-family:var(--pix);font-size:.62rem;line-height:1.9;color:var(--bg);background:var(--grn);padding:10px 6px;text-align:center;align-self:start;box-shadow:0 0 0 4px #000}
+.world h3{font-family:var(--pix);font-weight:400;font-size:.8rem;line-height:1.7;margin:0 0 4px}
+.world .org{color:var(--blu);margin:0 0 4px}
+.world .when{color:var(--dim);font-size:1.2rem;margin:0 0 10px}
+.world ul{margin:0;padding-left:1.1em}
+.world li{margin-bottom:4px}
+.world.next .lvl{background:var(--red);color:var(--w)}
+.world.next .box{border-style:dashed}
+
+/* inventory */
+.inv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.inv h3{font-family:var(--pix);font-weight:400;font-size:.7rem;line-height:1.7;margin:0 0 10px;color:var(--yel)}
+.inv p{margin:0}
+
+/* player 2 */
+.p2{text-align:center;padding:64px 0 24px}
+.p2 h2{color:var(--w);font-size:clamp(1rem,3vw,1.6rem);text-shadow:4px 4px 0 var(--red)}
+.p2 .sub{max-width:40ch;margin:0 auto 28px}
+.btnrow{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+.start.alt{background:var(--bg2);color:var(--w);border:4px solid var(--w)}
+.start.alt:hover{background:var(--w);color:var(--bg)}
+
+footer{padding:40px 0 60px;text-align:center;color:var(--dim);font-size:1.2rem}
+footer a{color:var(--blu)}
+
+@media (max-width:720px){
+  body{font-size:1.3rem}
+  .quest,.world{grid-template-columns:1fr}
+  .lvl{justify-self:start;padding:8px 14px}
+  .hud{font-size:.52rem}
+  .title h1{text-shadow:3px 3px 0 var(--red)}
+  .title p.sub{font-size:1.45rem}
+  .pitch{font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .blink{animation:none}
+  .start:active{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hud" role="presentation">
+    <span>PLAYER 1 <b>JOHN</b></span>
+    <span>CLASS <b>QUALITY ENGINEER</b></span>
+    <span>XP <b>9+ YEARS</b></span>
+    <span class="ok">STATUS: OPEN TO WORK</span>
+  </div>
+
+  <header class="title">
+    <h1>JOHN<br>WINTERHOUSE</h1>
+    <p class="sub">Quality engineer. Keeps test suites green.</p>
+    <a class="start blink" href="#game">PRESS START</a>
+    <p class="pitch">I build test automation with <strong>Playwright</strong> and <strong>TypeScript</strong>, and I use <strong>Claude</strong> to fix failing tests and open the pull request.</p>
+  </header>
+
+  <main>
+    <div class="game" id="game">
+      <div class="cab">
+        <div class="cab-top"><span>BUGS SQUASHED <b id="score">0</b></span><span>BEST <b id="best">0</b></span></div>
+        <canvas id="cv" width="640" height="200" tabindex="0" aria-label="Mini game. Press space or tap to jump over the bugs."></canvas>
+        <div class="cab-foot">Space, up arrow or tap to jump. Optional, but good practice.</div>
+      </div>
+    </div>
+
+    <section id="powerups" aria-labelledby="pu">
+      <h2 id="pu">POWER-UPS COLLECTED</h2>
+      <p class="sub">Results from my last four roles.</p>
+      <div class="items">
+        <div class="box item c1"><div class="bar"></div><div class="in"><b>5+ HRS</b><span>of manual testing time saved by running regression overnight in CI/CD</span><small>GoFundMe</small></div></div>
+        <div class="box item c2"><div class="bar"></div><div class="in"><b>33%</b><span>shorter automated test run time across 4 application areas</span><small>Connect for Health Colorado</small></div></div>
+        <div class="box item c3"><div class="bar"></div><div class="in"><b>20%+</b><span>more automated test coverage, while supervising 3 analysts</span><small>Connect for Health Colorado</small></div></div>
+        <div class="box item c4"><div class="bar"></div><div class="in"><b>30%</b><span>more backend coverage by querying and validating SQL databases</span><small>Catalyst Healthcare</small></div></div>
+      </div>
+    </section>
+
+    <section id="quests" aria-labelledby="qs">
+      <h2 id="qs">SIDE QUESTS: AI</h2>
+      <p class="sub">I use AI to remove the slow parts of testing. I still review everything that ships.</p>
+
+      <div class="box quest">
+        <div>
+          <h3>A SKILL THAT FIXES FAILING TESTS</h3>
+          <ul class="tags"><li>Claude Skills</li><li>Playwright</li><li>Git</li></ul>
+        </div>
+        <div>
+          <p>I built a custom <strong>/heal</strong> skill. It investigates a failing test, reads the application code, writes and validates a fix, creates a Git branch and submits a pull request.</p>
+          <span class="done">QUEST COMPLETE</span>
+        </div>
+      </div>
+
+      <div class="box quest">
+        <div>
+          <h3>REQUIREMENTS TO AUTOMATED TESTS</h3>
+          <ul class="tags"><li>Playwright</li><li>TypeScript</li><li>REST APIs</li></ul>
+        </div>
+        <div>
+          <p>I use Claude to turn requirements into test cases, then to generate and refine Playwright UI tests and REST API automation in TypeScript. I've used it to troubleshoot failures across <strong>100+ automated tests</strong>.</p>
+          <span class="done">QUEST COMPLETE</span>
+        </div>
+      </div>
+
+      <div class="box quest">
+        <div>
+          <h3>A QUALITY DASHBOARD WITH LIVE MONITORING</h3>
+          <ul class="tags"><li>Checkly</li><li>Lighthouse</li><li>Slack</li></ul>
+        </div>
+        <div>
+          <p>I built a central dashboard showing test failures, flaky tests, Lighthouse performance and code coverage. It's paired with <strong>15+ Checkly synthetic checks</strong> that post to Slack when a critical workflow breaks.</p>
+          <span class="done">QUEST COMPLETE</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="worlds" aria-labelledby="ws">
+      <h2 id="ws">WORLD MAP</h2>
+      <p class="sub">Five worlds cleared, from mobile game testing to leading QA in a state health exchange.</p>
+
+      <div class="world">
+        <div class="lvl">WORLD 1-1</div>
+        <div class="box">
+          <h3>SENIOR TESTER</h3>
+          <p class="org">Dire Wolf Digital, Denver</p>
+          <p class="when">Nov 2016 to Dec 2017</p>
+          <ul>
+            <li>Led mobile testing for the Eternal Card Game and judged release readiness.</li>
+            <li>Worked with engineers to reproduce defects and verify fixes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="lvl">WORLD 1-2</div>
+        <div class="box">
+          <h3>TEST ENGINEER</h3>
+          <p class="org">Catalyst Healthcare, Lafayette, Colorado</p>
+          <p class="when">Dec 2017 to Jan 2021</p>
+          <ul>
+            <li>Started the Colorado QA department and wrote its first testing processes.</li>
+            <li>Owned test planning and automation across web, mobile and backend applications.</li>
+            <li>Built functional and regression automation with SpecFlow, Selenium WebDriver and C# on 2+ applications.</li>
+            <li>Used SQL queries and C# debugging to find root causes and raise backend coverage by 30%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="lvl">WORLD 1-3</div>
+        <div class="box">
+          <h3>TECHNICAL QUALITY ANALYST</h3>
+          <p class="org">Connect for Health Colorado, Denver</p>
+          <p class="when">Jan 2021 to Sep 2021</p>
+          <ul>
+            <li>Created 30+ automated UI and API regression tests with TestComplete and JavaScript.</li>
+            <li>Moved the whole automated suite to XPath-based element identification for consistent practices.</li>
+            <li>Reviewed and approved about half of QA pull requests.</li>
+            <li>Automated complex external website workflows, including multi-factor authentication.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="lvl">WORLD 1-4</div>
+        <div class="box">
+          <h3>TECHNICAL QUALITY ANALYST SUPERVISOR</h3>
+          <p class="org">Connect for Health Colorado, Denver</p>
+          <p class="when">Sep 2021 to Jan 2023</p>
+          <ul>
+            <li>Supervised 3 analysts across functional, regression, automation, load and performance testing.</li>
+            <li>Grew automated coverage by 20%+ and cut automated run time by 33% across 4 application areas.</li>
+            <li>Led front-end and back-end defect investigations across 3+ repositories, found root causes and coordinated fixes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="world">
+        <div class="lvl">WORLD 1-5</div>
+        <div class="box">
+          <h3>AI-QUALITY ENGINEER II</h3>
+          <p class="org">GoFundMe, San Diego, California</p>
+          <p class="when">Jan 2023 to Oct 2026</p>
+          <ul>
+            <li>Built and maintained automated UI and REST API tests across multiple environments with Playwright and Postman.</li>
+            <li>Moved overnight regression into CI/CD, which removed manual test starts and saved 5+ hours of testing time.</li>
+            <li>Helped shape QA strategy, automation architecture and tooling across 5+ repositories.</li>
+            <li>Mentored 4+ engineers on test design, frameworks and debugging.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="world next">
+        <div class="lvl">WORLD 1-6</div>
+        <div class="box">
+          <h3>YOUR TEAM</h3>
+          <p class="org">Level loading</p>
+          <p class="when">Starting soon</p>
+          <ul><li>Looking for the next team that wants automation built well and kept healthy.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="inventory" aria-labelledby="iv">
+      <h2 id="iv">INVENTORY</h2>
+      <p class="sub">B.S. in Applied Physics, California State University San Marcos, with a minor in Mathematics.</p>
+      <div class="inv">
+        <div class="box"><h3>AI TOOLS</h3><p>Claude, Claude Skills, ChatGPT, Augment, AI test generation, autonomous test maintenance</p></div>
+        <div class="box"><h3>AUTOMATION</h3><p>Playwright (TypeScript), Selenium WebDriver, TestComplete, SpecFlow, UI, API, integration and end-to-end testing</p></div>
+        <div class="box"><h3>LANGUAGES</h3><p>TypeScript, JavaScript, C#</p></div>
+        <div class="box"><h3>BACKEND AND DATA</h3><p>REST API testing, Postman, SQL, PostgreSQL, database validation</p></div>
+        <div class="box"><h3>CI/CD AND TOOLING</h3><p>GitHub Actions, GitLab CI/CD, GitHub, Docker, Checkly, AWS S3, Lighthouse</p></div>
+        <div class="box"><h3>SPECIAL MOVES</h3><p>Automation architecture, QA strategy, regression and performance testing, defect triage, root cause analysis, synthetic monitoring, code review, mentoring, Agile/Scrum</p></div>
+      </div>
+    </section>
+
+    <section class="p2" id="contact" aria-labelledby="p2h">
+      <h2 id="p2h">PLAYER 2 WANTED</h2>
+      <p class="sub">If your team needs someone who can build automation, keep it healthy and teach others how, press start.</p>
+      <div class="btnrow">
+        <a class="start" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">EMAIL ME</a>
+        <a class="start alt" href="John-Winterhouse-Resume.pdf">RESUME</a>
+        <a class="start alt" href="https://github.com/MrWinterhouse">GITHUB</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>&copy; 2026 John Winterhouse. All bugs reserved. <a href="index.html">Switch to the regular version</a></footer>
+</div>
+
+<script>
+(function(){
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+  var W=cv.width,H=cv.height,GROUND=170,S=3;
+  ctx.imageSmoothingEnabled=false;
+  var scoreEl=document.getElementById('score'),bestEl=document.getElementById('best');
+  var best=0;
+  try{best=+localStorage.getItem('jw_best')||0;}catch(e){}
+  bestEl.textContent=best;
+
+  var PAL={K:'#5c3a1e',S:'#fca044',G:'#00a800',B:'#3c3cd8',R:'#f83800'};
+  var PLAYER=[
+    "...KKKK...","..KKKKKK..","..SSSSSS..","..SKSSKS..","..SSSSSS..","...SSSS...",
+    ".GGGGGGGG.","GGGGGGGGGG","GG.GGGG.GG","SS.GGGG.SS","...GGGG...","...BB.BB..","...BB.BB..","..BBB.BBB."
+  ];
+  var BUG=[
+    "..K....K..","...K..K...","..RRRRRR..",".RRKRRKRR.","RRRRRRRRRR",".RRRRRRRR.","R.R.RR.R.R","R..R..R..R"
+  ];
+  function sprite(rows,x,y){
+    for(var r=0;r<rows.length;r++)for(var c=0;c<rows[r].length;c++){
+      var ch=rows[r][c];if(ch==='.')continue;
+      ctx.fillStyle=PAL[ch];ctx.fillRect(Math.round(x+c*S),Math.round(y+r*S),S,S);
+    }
+  }
+  var PW=10*S,PH=14*S,BW=10*S,BH=8*S;
+
+  var state='idle',px=70,py=GROUND-PH,vy=0,bugs=[],gap=0,speed=4,squashed=0,tick=0,over=false;
+  function reset(){px=70;py=GROUND-PH;vy=0;bugs=[];gap=260;speed=4;squashed=0;scoreEl.textContent=0;}
+  function jump(){
+    if(state==='idle'||state==='over'){reset();state='run';return;}
+    if(py>=GROUND-PH-0.1)vy=-11.5;
+  }
+  cv.addEventListener('keydown',function(e){
+    if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump();}
+  });
+  cv.addEventListener('pointerdown',function(){cv.focus({preventScroll:true});jump();});
+
+  function text(t,x,y,size,color){
+    ctx.font=size+'px "Press Start 2P",monospace';ctx.textAlign='center';
+    ctx.fillStyle='#000';ctx.fillText(t,x+2,y+2);ctx.fillStyle=color;ctx.fillText(t,x,y);
+  }
+  function drawBG(){
+    ctx.fillStyle='#6b8cff';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';
+    var off=(tick*0.3)%W;
+    [[80,36],[300,24],[520,48]].forEach(function(c){
+      var x=((c[0]-off)%W+W)%W;
+      ctx.fillRect(x,c[1],48,12);ctx.fillRect(x+8,c[1]-8,28,8);
+    });
+    ctx.fillStyle='#c84c0c';ctx.fillRect(0,GROUND,W,H-GROUND);
+    ctx.fillStyle='#00a800';ctx.fillRect(0,GROUND,W,8);
+    ctx.fillStyle='#a03800';
+    var go=(tick*speed)%32;
+    for(var x=-go;x<W;x+=32){ctx.fillRect(x,GROUND+20,16,4);ctx.fillRect(x+16,GROUND+10,16,4);}
+  }
+  function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+
+  var last=0;
+  function frame(t){
+    var dt=Math.min((t-last)/16.67,2.5)||1;last=t;
+    if(state==='run'){
+      tick+=dt;
+      vy+=0.62*dt;py+=vy*dt;
+      if(py>GROUND-PH){py=GROUND-PH;vy=0;}
+      gap-=speed*dt;
+      if(gap<=0){bugs.push({x:W+10,y:GROUND-BH,w:BW,h:BH,passed:false});gap=210+Math.random()*190+speed*14;}
+      for(var i=bugs.length-1;i>=0;i--){
+        var b=bugs[i];b.x-=speed*dt;
+        if(!b.passed&&b.x+b.w<px){
+          b.passed=true;squashed++;scoreEl.textContent=squashed;speed=Math.min(4+squashed*0.18,9);
+        }
+        if(b.x<-60)bugs.splice(i,1);
+        else if(hit({x:px+6,y:py+4,w:PW-12,h:PH-6},{x:b.x+4,y:b.y+4,w:b.w-8,h:b.h-4})){
+          state='over';
+          if(squashed>best){best=squashed;bestEl.textContent=best;try{localStorage.setItem('jw_best',best);}catch(e){}}
+        }
+      }
+    }
+    drawBG();
+    bugs.forEach(function(b){sprite(BUG,b.x,b.y);});
+    sprite(PLAYER,px,py);
+    if(state==='idle'){text('PRESS SPACE OR TAP',W/2,86,14,'#fcfcfc');text('TO SQUASH BUGS',W/2,114,14,'#fcd800');}
+    if(state==='over'){text('BUG FOUND!',W/2,80,18,'#f83800');text('TAP TO TRY AGAIN',W/2,112,12,'#fcfcfc');}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
