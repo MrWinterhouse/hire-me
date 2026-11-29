@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John Winterhouse | Roll for Hire</title>
+<meta name="description" content="A hero board for hiring John Winterhouse, quality engineer with 9+ years of experience. Roll the dice, match a combo, and defeat Doubt.">
+<meta property="og:title" content="John Winterhouse | Roll for Hire">
+<meta property="og:description" content="Roll the dice, match a combo, hire a quality engineer. Open to new roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood:#241810;
+  --wood2:#33241a;
+  --felt:#16342d;
+  --felt2:#1d4339;
+  --parch:#f1e5c8;
+  --parch2:#e5d3a8;
+  --ink:#2a1c10;
+  --mute:#6b5640;
+  --ember:#d65a24;
+  --gold:#e0b043;
+  --steel:#4f77a6;
+  --red:#b8321f;
+  --ok:#2f8f5b;
+  --serif:"Cinzel",Georgia,serif;
+  --sans:"Alegreya Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wood);color:var(--parch);font-family:var(--sans);font-size:1.15rem;line-height:1.45;
+  background-image:repeating-linear-gradient(100deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px)}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.top .name{font-family:var(--serif);font-weight:800;letter-spacing:.04em;text-decoration:none;color:var(--parch)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border:2px solid var(--ok);border-radius:99px;font-size:1rem;color:#a8e6c3}
+.pill i{width:9px;height:9px;border-radius:50%;background:#5bd39a}
+
+.hero{padding:34px 0 28px;max-width:720px}
+.hero h1{font-family:var(--serif);font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:0 0 16px;letter-spacing:.01em}
+.hero p{font-size:1.3rem;color:#d9c9a4;margin:0;max-width:52ch}
+.hero p strong{color:var(--parch);font-weight:700}
+
+/* arena */
+.arena{background:linear-gradient(180deg,var(--felt2),var(--felt));border:4px solid #0d1f1b;border-radius:18px;padding:22px;box-shadow:0 0 0 3px var(--gold) inset,0 20px 40px -20px #000}
+.hud{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.foe{flex:1 1 320px}
+.foe-row{display:flex;justify-content:space-between;font-family:var(--serif);font-weight:600;margin-bottom:6px;letter-spacing:.03em}
+.hp{height:18px;background:#0b1512;border:2px solid #000;border-radius:9px;overflow:hidden}
+.hp span{display:block;height:100%;width:100%;background:linear-gradient(180deg,#e9694a,var(--red));transition:width .5s}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#0d1f1b;border:2px solid #000;border-radius:10px;padding:5px 12px;font-size:1rem;color:#cfe3d9}
+.stat b{color:var(--gold);font-size:1.15rem;margin-left:4px}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+.tray{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;justify-content:center;padding:18px 8px 12px}
+.dice{display:flex;gap:14px}
+.die{width:68px;height:68px;padding:9px;background:#fbf6e6;border:3px solid var(--ink);border-radius:13px;
+  display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;cursor:pointer;
+  box-shadow:0 5px 0 #8f7a54,0 10px 14px rgba(0,0,0,.4);transition:transform .15s,box-shadow .15s}
+.die:disabled{cursor:default}
+.die .pip{border-radius:50%}
+.die .pip.on{background:var(--ink)}
+.die.idle{opacity:.55}
+.die.kept{transform:translateY(-10px);border-color:var(--ember);box-shadow:0 5px 0 #8f4a22,0 0 0 3px var(--gold),0 16px 18px rgba(0,0,0,.45)}
+.die.rolling{animation:tumble .12s infinite}
+@keyframes tumble{50%{transform:rotate(7deg) translateY(-3px)}}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{font-family:var(--serif);font-weight:800;font-size:1rem;letter-spacing:.04em;padding:12px 20px;border-radius:10px;border:3px solid #000;cursor:pointer;color:#fff;background:var(--ember);box-shadow:0 4px 0 #6e2a0e;transition:transform .08s,box-shadow .08s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #6e2a0e}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.alt{background:#2c4f45;box-shadow:0 4px 0 #0f221d;color:#e8f3ee}
+.log{min-height:3.2em;text-align:center;color:#e5dcc2;margin:6px 0 4px;font-size:1.15rem}
+.log b{color:var(--gold)}
+
+/* ability cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:14px}
+.card{position:relative;background:linear-gradient(180deg,var(--parch),var(--parch2));color:var(--ink);border:4px solid #000;border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 16px -8px #000;transition:transform .15s,box-shadow .15s}
+.card h3{font-family:var(--serif);font-weight:800;font-size:1.15rem;line-height:1.2;margin:0;padding-right:62px;letter-spacing:.02em}
+.card .kind{font-size:.92rem;font-weight:700;color:var(--mute);letter-spacing:.03em;padding-right:64px}
+.card p{margin:0}
+.card .src{color:var(--mute);font-size:1rem}
+.dmg{position:absolute;top:10px;right:10px;min-width:48px;text-align:center;font-family:var(--serif);font-weight:800;background:var(--red);color:#fff;border:3px solid #000;border-radius:10px;padding:4px 8px;line-height:1.1}
+.dmg small{display:block;font-family:var(--sans);font-weight:700;font-size:.7rem;letter-spacing:.05em}
+.req{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.req i{font-style:normal;font-weight:700;width:26px;height:26px;display:grid;place-items:center;background:#fbf6e6;border:2px solid var(--ink);border-radius:6px;font-size:.95rem}
+.req i.b{background:#d7c08a}
+.card .go{margin-top:auto;align-self:flex-start;font-size:.92rem;padding:8px 14px}
+.card.ready{transform:translateY(-4px);box-shadow:0 0 0 4px var(--gold),0 16px 24px -8px #000}
+.card.ult{background:linear-gradient(180deg,#f6d98a,#e0b043)}
+.card.ult .dmg{background:#000;color:var(--gold)}
+
+/* sections */
+section{padding:60px 0 8px}
+h2{font-family:var(--serif);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 8px;letter-spacing:.02em}
+.sub{color:#cdbb92;margin:0 0 24px;max-width:58ch}
+.up{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px}
+.up .card{border-color:var(--gold);background:linear-gradient(180deg,#f7eccf,#ebdbb0)}
+.up .card h3{padding-right:0}
+.up .card .tag{font-weight:700;font-size:.9rem;color:#fff;background:var(--steel);border:2px solid #000;border-radius:6px;padding:1px 9px;align-self:flex-start}
+.up ul{margin:0;padding-left:1.1em}
+.up li{margin-bottom:4px}
+.pas{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.pas .card h3{padding-right:0;font-size:1.05rem}
+
+/* instant action */
+.inst{margin-top:60px;border:4px solid #000;border-radius:18px;background:linear-gradient(180deg,#c84a30,var(--red));padding:34px 28px;box-shadow:0 0 0 3px var(--gold) inset;text-align:center}
+.inst .kind{padding-right:0;font-family:var(--serif);font-weight:800;letter-spacing:.06em;color:#ffd9ce;font-size:.95rem}
+.inst h2{font-size:clamp(1.6rem,4vw,2.6rem);margin:8px 0 10px}
+.inst p{margin:0 auto 22px;max-width:48ch;color:#ffe9e2;font-size:1.25rem}
+.inst .row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.inst .btn{background:var(--parch);color:var(--ink);box-shadow:0 4px 0 #8f7a54;text-decoration:none;display:inline-block}
+.inst .btn.alt{background:#2a0d08;color:var(--parch);box-shadow:0 4px 0 #000}
+.win{display:none;margin:0 0 14px;text-align:center;background:#0d1f1b;border:3px solid var(--gold);border-radius:12px;padding:14px}
+.win.on{display:block}
+.win h3{font-family:var(--serif);margin:0 0 8px;font-size:1.4rem;color:var(--gold)}
+
+footer{padding:36px 0 56px;color:#a8977a;font-size:1rem;text-align:center}
+footer a{color:var(--gold)}
+
+@media (max-width:640px){
+  .die{width:54px;height:54px;padding:7px}
+  .dice{gap:10px}
+  .arena{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .die.rolling,.shake{animation:none}
+  .die,.card,.btn,.hp span{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="name" href="#top">JOHN WINTERHOUSE</a>
+    <span class="pill"><i aria-hidden="true"></i>Open to new roles</span>
+  </div>
+
+  <header class="hero" id="top">
+    <h1>Roll for hire.</h1>
+    <p>I'm a quality engineer with <strong>9+ years</strong> of test automation experience. This is my hero board. Roll the dice, match a combo and see what I can do. Every ability is something I've actually done.</p>
+  </header>
+
+  <main>
+    <div class="arena" id="arena" aria-label="Dice game">
+      <div class="hud">
+        <div class="foe">
+          <div class="foe-row"><span>Doubt</span><span><span id="hpNum">30</span> HP</span></div>
+          <div class="hp" id="hpBar" role="img" aria-label="Doubt health"><span id="hpFill"></span></div>
+        </div>
+        <div class="stats">
+          <span class="stat">Turn<b id="turn">1</b></span>
+          <span class="stat">Combat points<b id="cp">2</b></span>
+          <span class="stat">Rolls left<b id="rolls">3</b></span>
+        </div>
+      </div>
+
+      <div class="win" id="win" role="status">
+        <h3>Doubt is defeated.</h3>
+        <p style="margin:0 0 10px">Looks like you're hiring a quality engineer.</p>
+        <a class="btn" style="text-decoration:none;display:inline-block" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email John</a>
+      </div>
+
+      <div class="tray">
+        <div class="dice" id="dice" role="group" aria-label="Your five dice. Select a die to keep it."></div>
+        <div class="ctl">
+          <button class="btn" id="rollBtn" type="button">Roll dice</button>
+          <button class="btn alt" id="buyBtn" type="button" hidden>Buy a roll (1 CP)</button>
+          <button class="btn alt" id="endBtn" type="button">End turn</button>
+        </div>
+      </div>
+      <p class="log" id="log" aria-live="polite">Roll up to 3 times. Select a die to keep it. Match a combo to use one ability each turn.</p>
+
+      <div class="cards" id="abilities">
+        <article class="card" data-id="regression">
+          <div class="dmg">6<small>DMG</small></div>
+          <h3>Overnight Regression</h3>
+          <div class="kind">Offensive ability. Three of a kind.</div>
+          <div class="req" aria-hidden="true"><i>x</i><i>x</i><i>x</i><i class="b">?</i><i class="b">?</i></div>
+          <p>Moved regression testing into CI/CD overnight, which removed manual test starts and saved 5+ hours of testing time.</p>
+          <div class="src">GoFundMe</div>
+          <button class="btn go" type="button" disabled>Use ability</button>
+        </article>
+        <article class="card" data-id="faster">
+          <div class="dmg">9<small>DMG</small></div>
+          <h3>Faster Runs</h3>
+          <div class="kind">Offensive ability. Four of a kind.</div>
+          <div class="req" aria-hidden="true"><i>x</i><i>x</i><i>x</i><i>x</i><i class="b">?</i></div>
+          <p>Cut automated test run time by 33% across 4 application areas, while also growing automated coverage by 20%+.</p>
+          <div class="src">Connect for Health Colorado</div>
+          <button class="btn go" type="button" disabled>Use ability</button>
+        </article>
+        <article class="card" data-id="deep">
+          <div class="dmg">8<small>DMG</small></div>
+          <h3>Deep Dive</h3>
+          <div class="kind">Offensive ability. Full house.</div>
+          <div class="req" aria-hidden="true"><i>x</i><i>x</i><i>x</i><i>y</i><i>y</i></div>
+          <p>Used SQL queries and C# debugging to find root causes and raise backend test coverage by 30%.</p>
+          <div class="src">Catalyst Healthcare</div>
+          <button class="btn go" type="button" disabled>Use ability</button>
+        </article>
+        <article class="card" data-id="heal">
+          <div class="dmg">10<small>DMG</small></div>
+          <h3>/heal</h3>
+          <div class="kind">Offensive ability. Small straight.</div>
+          <div class="req" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i class="b">?</i></div>
+          <p>A Claude skill I built. It investigates a failing test, reads the application code, writes and validates a fix, creates a Git branch and opens a pull request.</p>
+          <div class="src">My own project</div>
+          <button class="btn go" type="button" disabled>Use ability</button>
+        </article>
+        <article class="card" data-id="dash">
+          <div class="dmg">14<small>DMG</small></div>
+          <h3>Quality Dashboard</h3>
+          <div class="kind">Offensive ability. Large straight.</div>
+          <div class="req" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+          <p>A central dashboard of test failures, flaky tests, Lighthouse performance and code coverage, plus 15+ Checkly checks that alert Slack when a critical workflow breaks.</p>
+          <div class="src">My own project</div>
+          <button class="btn go" type="button" disabled>Use ability</button>
+        </article>
+        <article class="card ult" data-id="hire">
+          <div class="dmg">20<small>ULTIMATE</small></div>
+          <h3>Hire John</h3>
+          <div class="kind">Ultimate. Five of a kind. Can't be defended against.</div>
+          <div class="req" aria-hidden="true"><i>x</i><i>x</i><i>x</i><i>x</i><i>x</i></div>
+          <p>Brings 9+ years of automation, a habit of mentoring and a knack for keeping suites green. Opponents can't respond. Neither can Doubt.</p>
+          <div class="src">Open to new roles</div>
+          <button class="btn go" type="button" disabled>Use ultimate</button>
+        </article>
+      </div>
+    </div>
+
+    <section id="upgrades" aria-labelledby="up-h">
+      <h2 id="up-h">Hero upgrades</h2>
+      <p class="sub">Each role permanently upgraded the board.</p>
+      <div class="up">
+        <article class="card">
+          <span class="tag">Jan 2023 to Oct 2026</span>
+          <h3>AI-Quality Engineer II</h3>
+          <div class="src">GoFundMe, San Diego, California</div>
+          <ul>
+            <li>Built and maintained automated UI and REST API tests across multiple environments with Playwright and Postman.</li>
+            <li>Moved overnight regression into CI/CD and saved 5+ hours of testing time.</li>
+            <li>Helped shape QA strategy, automation architecture and tooling across 5+ repositories.</li>
+            <li>Mentored 4+ engineers on test design, frameworks and debugging.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Sep 2021 to Jan 2023</span>
+          <h3>Technical Quality Analyst Supervisor</h3>
+          <div class="src">Connect for Health Colorado, Denver</div>
+          <ul>
+            <li>Supervised 3 analysts across functional, regression, automation, load and performance testing.</li>
+            <li>Grew automated coverage by 20%+ and cut automated run time by 33% across 4 application areas.</li>
+            <li>Led front-end and back-end defect investigations across 3+ repositories and coordinated fixes.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Jan 2021 to Sep 2021</span>
+          <h3>Technical Quality Analyst</h3>
+          <div class="src">Connect for Health Colorado, Denver</div>
+          <ul>
+            <li>Created 30+ automated UI and API regression tests with TestComplete and JavaScript.</li>
+            <li>Moved the whole automated suite to XPath-based element identification.</li>
+            <li>Reviewed and approved about half of QA pull requests.</li>
+            <li>Automated complex external website workflows, including multi-factor authentication.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Dec 2017 to Jan 2021</span>
+          <h3>Test Engineer</h3>
+          <div class="src">Catalyst Healthcare, Lafayette, Colorado</div>
+          <ul>
+            <li>Started the Colorado QA department and wrote its first testing processes.</li>
+            <li>Owned test planning and automation across web, mobile and backend applications.</li>
+            <li>Built automation with SpecFlow, Selenium WebDriver and C# on 2+ applications.</li>
+            <li>Raised backend coverage by 30% with SQL queries and C# debugging.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Nov 2016 to Dec 2017</span>
+          <h3>Senior Tester</h3>
+          <div class="src">Dire Wolf Digital, Denver, Colorado</div>
+          <ul>
+            <li>Led mobile testing for the Eternal Card Game and judged release readiness.</li>
+            <li>Worked with engineers to reproduce defects and verify fixes.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="passives" aria-labelledby="ps-h">
+      <h2 id="ps-h">Passive abilities</h2>
+      <p class="sub">Always on. B.S. in Applied Physics, California State University San Marcos, with a minor in Mathematics.</p>
+      <div class="pas">
+        <article class="card"><h3>AI-assisted engineering</h3><p>Claude, Claude Skills, ChatGPT, Augment, AI test generation, autonomous test maintenance</p></article>
+        <article class="card"><h3>Automation</h3><p>Playwright (TypeScript), Selenium WebDriver, TestComplete, SpecFlow, UI, API, integration and end-to-end testing</p></article>
+        <article class="card"><h3>Languages</h3><p>TypeScript, JavaScript, C#</p></article>
+        <article class="card"><h3>Backend and data</h3><p>REST API testing, Postman, SQL, PostgreSQL, database validation</p></article>
+        <article class="card"><h3>CI/CD and tooling</h3><p>GitHub Actions, GitLab CI/CD, GitHub, Docker, Checkly, AWS S3, Lighthouse</p></article>
+        <article class="card"><h3>Quality engineering</h3><p>Automation architecture, QA strategy, regression and performance testing, defect triage, root cause analysis, synthetic monitoring, code review, mentoring, Agile/Scrum</p></article>
+      </div>
+    </section>
+
+    <div class="inst" id="contact">
+      <div class="kind">INSTANT ACTION. PLAY ANY TIME.</div>
+      <h2>Let's talk about your test suite.</h2>
+      <p>If your team needs someone who can build automation, keep it healthy and teach others how, you can play this card whenever you like.</p>
+      <div class="row">
+        <a class="btn" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email John</a>
+        <a class="btn alt" href="John-Winterhouse-Resume.pdf">Download resume</a>
+        <a class="btn alt" href="https://github.com/MrWinterhouse">GitHub</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>John Winterhouse, Colorado. Inspired by Dice Throne, my favorite board game, and not affiliated with it. <a href="index.html">Switch to the regular version</a></footer>
+</div>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+  var START_HP=30,hp=START_HP,turn=1,cp=2,rolls=3,rolled=false,busy=false,over=false;
+  var vals=[1,2,3,4,5],kept=[false,false,false,false,false];
+
+  var diceEl=document.getElementById('dice'),dieBtns=[];
+  var rollBtn=document.getElementById('rollBtn'),buyBtn=document.getElementById('buyBtn'),endBtn=document.getElementById('endBtn');
+  var logEl=document.getElementById('log'),arena=document.getElementById('arena');
+  var cards={};[].forEach.call(document.querySelectorAll('#abilities .card'),function(c){cards[c.dataset.id]=c;});
+
+  var AB={
+    regression:{name:'Overnight Regression',dmg:6,test:function(c){return c.max>=3;}},
+    faster:{name:'Faster Runs',dmg:9,test:function(c){return c.max>=4;}},
+    deep:{name:'Deep Dive',dmg:8,test:function(c){return c.sorted[0]===3&&c.sorted[1]===2;}},
+    heal:{name:'/heal',dmg:10,test:function(c){return c.has(1,2,3,4)||c.has(2,3,4,5)||c.has(3,4,5,6);}},
+    dash:{name:'Quality Dashboard',dmg:14,test:function(c){return c.has(1,2,3,4,5)||c.has(2,3,4,5,6);}},
+    hire:{name:'Hire John',dmg:20,ult:true,test:function(c){return c.max>=5;}}
+  };
+
+  function counts(){
+    var n=[0,0,0,0,0,0,0];vals.forEach(function(v){n[v]++;});
+    var arr=n.slice(1).filter(function(x){return x>0;}).sort(function(a,b){return b-a;});
+    return {max:arr[0],sorted:arr,has:function(){for(var i=0;i<arguments.length;i++){if(!n[arguments[i]])return false;}return true;}};
+  }
+
+  // build dice
+  for(var i=0;i<5;i++){
+    (function(i){
+      var b=document.createElement('button');
+      b.type='button';b.className='die idle';
+      for(var k=0;k<9;k++){var s=document.createElement('span');s.className='pip';b.appendChild(s);}
+      b.addEventListener('click',function(){
+        if(!rolled||busy||over)return;
+        kept[i]=!kept[i];paint(i);
+      });
+      diceEl.appendChild(b);dieBtns.push(b);paint(i);
+    })(i);
+  }
+  function paint(i,v){
+    var b=dieBtns[i],val=v||vals[i];
+    [].forEach.call(b.children,function(p,k){p.classList.toggle('on',PIPS[val].indexOf(k)>-1);});
+    b.classList.toggle('kept',kept[i]);b.classList.toggle('idle',!rolled);
+    b.setAttribute('aria-pressed',String(kept[i]));
+    b.setAttribute('aria-label','Die '+(i+1)+': '+val+(kept[i]?', kept':', not kept')+(rolled?'':'. Roll first.'));
+    b.disabled=!rolled||busy||over;
+  }
+  function paintAll(){for(var i=0;i<5;i++)paint(i);}
+  function say(html){logEl.innerHTML=html;}
+  function stats(){
+    document.getElementById('turn').textContent=turn;
+    document.getElementById('cp').textContent=cp;
+    document.getElementById('rolls').textContent=rolls;
+    var h=Math.max(hp,0);
+    document.getElementById('hpNum').textContent=h;
+    document.getElementById('hpFill').style.width=(h/START_HP*100)+'%';
+    rollBtn.disabled=busy||over||rolls<1;
+    rollBtn.textContent=rolled?'Roll again':'Roll dice';
+    buyBtn.hidden=!(rolled&&rolls<1&&cp>0&&!over);
+    endBtn.disabled=busy||over;
+  }
+  function refreshCards(){
+    var c=counts();
+    Object.keys(AB).forEach(function(id){
+      var ok=rolled&&!busy&&!over&&AB[id].test(c);
+      cards[id].classList.toggle('ready',ok);
+      cards[id].querySelector('.go').disabled=!ok;
+    });
+    return c;
+  }
+  function rnd(){return 1+Math.floor(Math.random()*6);}
+
+  function roll(){
+    if(busy||over||rolls<1)return;
+    var idx=[];for(var i=0;i<5;i++){if(!rolled||!kept[i])idx.push(i);}
+    if(!idx.length){say('Select a die to unkeep it first, then roll.');return;}
+    busy=true;rolls--;
+    var final={};idx.forEach(function(i){final[i]=rnd();});
+    function land(){
+      idx.forEach(function(i){vals[i]=final[i];});
+      busy=false;rolled=true;paintAll();stats();
+      var c=refreshCards();
+      var ready=Object.keys(AB).filter(function(id){return AB[id].test(c);});
+      if(ready.length){say('You can use: <b>'+ready.map(function(id){return AB[id].name;}).join('</b>, <b>')+'</b>. Pick one, or keep rolling.');}
+      else if(rolls>0){say('No combo yet. Select dice to keep, then roll again.');}
+      else{say('No combo this turn. End your turn'+(cp>0?' or buy another roll with 1 CP.':'.'));}
+    }
+    if(reduce){land();return;}
+    idx.forEach(function(i){dieBtns[i].classList.add('rolling');});
+    stats();refreshCards();
+    var n=0,t=setInterval(function(){
+      idx.forEach(function(i){paint(i,rnd());});
+      if(++n>=6){clearInterval(t);idx.forEach(function(i){dieBtns[i].classList.remove('rolling');});land();}
+    },70);
+  }
+  function nextTurn(msg){
+    turn++;cp++;rolls=3;rolled=false;kept=[false,false,false,false,false];
+    paintAll();stats();refreshCards();
+    say((msg?msg+' ':'')+'Turn '+turn+'. You gained 1 CP. Roll the dice.');
+  }
+  function use(id){
+    var a=AB[id];if(!rolled||busy||over||!a.test(counts()))return;
+    var block=0,note='';
+    if(a.ult){note='Ultimate damage can\'t be defended against.';}
+    else{var d=rnd();block=Math.floor(d/2);note='Doubt rolls a defense die: <b>'+d+'</b>, blocking '+block+'.';}
+    var dealt=Math.max(a.dmg-block,0);hp-=dealt;
+    if(!reduce){arena.classList.remove('shake');void arena.offsetWidth;arena.classList.add('shake');}
+    stats();
+    if(hp<=0){
+      over=true;paintAll();refreshCards();stats();
+      document.getElementById('win').classList.add('on');
+      say('<b>'+a.name+'</b> deals '+dealt+'. '+note+' Doubt is defeated.');
+      endBtn.textContent='Play again';endBtn.disabled=false;
+      return;
+    }
+    nextTurn('<b>'+a.name+'</b> deals '+dealt+'. '+note);
+  }
+  function reset(){
+    hp=START_HP;turn=0;cp=1;over=false;endBtn.textContent='End turn';
+    document.getElementById('win').classList.remove('on');
+    nextTurn('New game.');
+  }
+
+  rollBtn.addEventListener('click',roll);
+  buyBtn.addEventListener('click',function(){if(cp>0&&rolls<1){cp--;rolls++;stats();say('You spent 1 CP for another roll.');}});
+  endBtn.addEventListener('click',function(){if(over){reset();}else{nextTurn('You ended your turn.');}});
+  Object.keys(cards).forEach(function(id){cards[id].querySelector('.go').addEventListener('click',function(){use(id);});});
+  stats();
+})();
+</script>
+</body>
+</html>
