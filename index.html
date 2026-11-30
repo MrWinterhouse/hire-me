@@ -287,7 +287,6 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
           <p class="lede">I'm a quality engineer with <strong>9+ years</strong> of automation experience across UI, API and backend. I use Claude to write, maintain and <strong>repair tests</strong>, including a skill I built that investigates a failure, fixes it and opens the pull request.</p>
           <div class="actions">
             <a class="btn primary" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email me</a>
-            <a class="btn ghost" data-book href="mailto:Jwinterhouse3@gmail.com?subject=Intro%20call&body=Hi%20John%2C%0A%0AI%27d%20like%20to%20set%20up%20a%20quick%20call.%20These%20times%20work%20for%20me%3A%0A">Book a call</a>
             <a class="btn ghost" href="John-Winterhouse-Resume.pdf">Download my resume</a>
           </div>
           <dl class="glance" aria-label="At a glance">
@@ -330,7 +329,6 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
           </ul>
           <div class="actions">
             <a class="btn primary" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email me</a>
-            <a class="btn ghost" data-book href="mailto:Jwinterhouse3@gmail.com?subject=Intro%20call&body=Hi%20John%2C%0A%0AI%27d%20like%20to%20set%20up%20a%20quick%20call.%20These%20times%20work%20for%20me%3A%0A">Book a call</a>
           </div>
         </div>
         <ul class="terms">
@@ -518,10 +516,9 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     <p class="sub">If you need someone who can build automation, keep it healthy and teach the team how, send me an email.</p>
     <div class="actions">
       <a class="btn primary" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email me</a>
-      <a class="btn ghost" data-book href="mailto:Jwinterhouse3@gmail.com?subject=Intro%20call&body=Hi%20John%2C%0A%0AI%27d%20like%20to%20set%20up%20a%20quick%20call.%20These%20times%20work%20for%20me%3A%0A">Book a call</a>
       <a class="btn ghost" href="John-Winterhouse-Resume.pdf">Download my resume</a>
       <a class="btn ghost" href="https://github.com/MrWinterhouse">See my GitHub</a>
-      <a class="btn ghost" data-li hidden href="#">Connect on LinkedIn</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/johnwinterhouse/" target="_blank" rel="noopener">Connect on LinkedIn</a>
     </div>
   </div>
 </section>
@@ -535,15 +532,6 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Fill these in to switch the buttons on. Until then "Book a call" opens an email.
-  var LINKS={linkedin:'',booking:''};
-  [].forEach.call(document.querySelectorAll('[data-book]'),function(a){
-    if(LINKS.booking){a.href=LINKS.booking;a.target='_blank';a.rel='noopener';}
-  });
-  [].forEach.call(document.querySelectorAll('[data-li]'),function(a){
-    if(LINKS.linkedin){a.href=LINKS.linkedin;a.target='_blank';a.rel='noopener';a.hidden=false;}
-  });
 
   var term=document.getElementById('term');
   var body=document.getElementById('termBody');

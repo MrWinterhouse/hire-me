@@ -36,27 +36,17 @@ test.describe('home page', () => {
   test('every email link goes to the right address', async ({ page }) => {
     await page.goto('/');
     const links = page.locator('a[href^="mailto:"]');
-    expect(await links.count()).toBeGreaterThanOrEqual(4);
+    expect(await links.count()).toBeGreaterThanOrEqual(3);
     for (const href of await links.evaluateAll((els) => els.map((e) => e.getAttribute('href')!))) {
       expect(href).toContain(EMAIL);
     }
   });
 
-  test('"Book a call" works without a calendar link', async ({ page }) => {
+  test('there is a LinkedIn link and no "Book a call" button', async ({ page }) => {
     await page.goto('/');
-    const buttons = page.locator('[data-book]');
-    expect(await buttons.count()).toBeGreaterThanOrEqual(2);
-    for (const href of await buttons.evaluateAll((els) => els.map((e) => e.getAttribute('href')!))) {
-      expect(href).toMatch(/^(mailto:|https:\/\/)/);
-    }
-  });
-
-  test('the LinkedIn button stays hidden until a link is set', async ({ page }) => {
-    await page.goto('/');
-    const li = page.locator('[data-li]');
-    const href = await li.getAttribute('href');
-    if (href === '#') await expect(li).toBeHidden();
-    else await expect(li).toBeVisible();
+    const li = page.getByRole('link', { name: 'Connect on LinkedIn' });
+    await expect(li).toHaveAttribute('href', 'https://www.linkedin.com/in/johnwinterhouse/');
+    await expect(page.getByRole('link', { name: 'Book a call' })).toHaveCount(0);
   });
 
   test('the resume PDF is reachable', async ({ page, request }) => {
