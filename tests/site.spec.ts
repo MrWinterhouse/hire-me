@@ -69,9 +69,10 @@ test.describe('home page', () => {
   test('shows all five jobs and the key results', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.job')).toHaveCount(5);
-    for (const text of ['5+ hrs', '33%', '20%+', '30%']) {
+    for (const text of ['5+ hrs', '33%', '20%+', '30%', '100+']) {
       await expect(page.locator('.results')).toContainText(text);
     }
+    await expect(page.locator('.also li')).toHaveCount(6);
     await expect(page.getByRole('heading', { name: 'My first 30 days' })).toBeVisible();
   });
 

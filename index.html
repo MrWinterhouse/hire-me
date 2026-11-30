@@ -117,16 +117,34 @@ h2{font-size:clamp(1.9rem,3.8vw,2.7rem);line-height:1.08;letter-spacing:-.025em;
 .sub{color:var(--muted);max-width:56ch;margin:0 0 42px;font-size:1.1rem}
 
 /* result tiles */
-.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
+.results{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px}
+.span3{grid-column:span 3}
+.span2{grid-column:span 2}
 .res{padding:24px 24px 26px;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
 .res:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
 .res b{display:block;font-family:var(--head);font-size:3rem;line-height:1.05;letter-spacing:-.03em;font-weight:800}
-.res span{display:block;margin-top:10px;font-size:1rem;line-height:1.45}
+.res .what{display:block;margin-top:8px;font-family:var(--head);font-weight:800;font-size:1.2rem;line-height:1.2;letter-spacing:-.01em}
+.res .more{display:block;margin-top:8px;font-size:.98rem;line-height:1.45;opacity:.92}
 .res small{display:inline-block;margin-top:14px;padding:2px 10px;border:2px solid currentColor;border-radius:99px;font-weight:700;font-size:.8rem}
 .r1{background:var(--ember);color:#fff}
 .r2{background:var(--gold);color:var(--ink)}
 .r3{background:var(--teal2);color:#fff}
 .r4{background:var(--sky);color:var(--ink)}
+.r5{background:var(--peach);color:var(--ink)}
+.res.span3 b{font-size:3.8rem}
+.bars{margin-top:16px}
+.barrow{display:flex;align-items:center;gap:12px;margin-top:8px}
+.barrow em{flex:none;width:52px;font-style:normal;font-size:.85rem;font-weight:700}
+.barrow i{display:block;height:16px;border-radius:8px;border:2px solid #fff;background:rgba(255,255,255,.3)}
+.barrow.after i{background:var(--gold);border-color:var(--ink)}
+
+/* along the way */
+.also-h{margin:50px 0 16px;font-size:1.3rem;letter-spacing:-.01em;color:var(--teal)}
+.also{display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:0;list-style:none}
+.also li{display:flex;align-items:baseline;gap:10px;padding:9px 18px;background:#FFFAEF;border:2px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink)}
+.also b{font-family:var(--head);font-weight:800;font-size:1.5rem;line-height:1;color:var(--ember)}
+.also .plain b{font-size:1.1rem;color:var(--pass)}
+.also span{font-size:.98rem;line-height:1.3}
 
 /* projects */
 .proj{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px 40px;padding:30px 30px 32px;margin-bottom:34px;background:#FFFAEF;border:2px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--c,var(--ember))}
@@ -247,6 +265,9 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   .looking{grid-template-columns:1fr;padding:26px 22px}
   .looking-wrap{padding-top:44px}
   .glance{grid-template-columns:1fr 1fr;gap:14px 16px}
+  .results{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .span3,.span2{grid-column:span 1}
+  .res.span3 b{font-size:3rem}
   .proj{grid-template-columns:1fr;padding:26px 22px 28px}
   .job{grid-template-columns:36px minmax(0,1fr);column-gap:10px}
   .node{grid-column:1;grid-row:1 / span 2}
@@ -256,6 +277,10 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   .bar nav a:last-child{font-weight:700;color:var(--cream)}
   .band{padding:64px 0 56px}
   .term{box-shadow:6px 6px 0 var(--gold)}
+}
+@media (max-width:560px){
+  .results{grid-template-columns:1fr}
+  .also li{border-radius:18px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -341,13 +366,53 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   <section id="results" class="band" data-test aria-labelledby="results-h">
   <div class="wrap">
     <h2 id="results-h">What I've delivered</h2>
-    <p class="sub">Numbers from my last four roles.</p>
+    <p class="sub">Measured results from my last four roles.</p>
     <div class="results">
-      <div class="res r1"><b data-to="5" data-suf="+ hrs">5+ hrs</b><span>of manual testing time saved by running regression overnight in CI/CD</span><small>GoFundMe</small></div>
-      <div class="res r2"><b data-to="33" data-suf="%">33%</b><span>shorter automated test run time across 4 application areas</span><small>Connect for Health Colorado</small></div>
-      <div class="res r3"><b data-to="20" data-suf="%+">20%+</b><span>more automated test coverage, while supervising 3 analysts</span><small>Connect for Health Colorado</small></div>
-      <div class="res r4"><b data-to="30" data-suf="%">30%</b><span>more backend coverage by querying and validating SQL databases</span><small>Catalyst Healthcare</small></div>
+      <div class="res r1 span3">
+        <b data-to="33" data-suf="%">33%</b>
+        <span class="what">shorter automated test runs</span>
+        <div class="bars" role="img" aria-label="Run time after the change is about two thirds of what it was before">
+          <div class="barrow"><em>Before</em><i style="width:100%"></i></div>
+          <div class="barrow after"><em>After</em><i style="width:67%"></i></div>
+        </div>
+        <span class="more">Across 4 application areas.</span>
+        <small>Connect for Health Colorado</small>
+      </div>
+      <div class="res r2 span3">
+        <b data-to="5" data-suf="+ hrs">5+ hrs</b>
+        <span class="what">of manual testing time saved</span>
+        <span class="more">I moved regression into CI/CD to run overnight, so nobody has to start it by hand.</span>
+        <small>GoFundMe</small>
+      </div>
+      <div class="res r3 span2">
+        <b data-to="20" data-suf="%+">20%+</b>
+        <span class="what">more automated test coverage</span>
+        <span class="more">While supervising 3 analysts.</span>
+        <small>Connect for Health Colorado</small>
+      </div>
+      <div class="res r4 span2">
+        <b data-to="30" data-suf="%">30%</b>
+        <span class="what">more backend coverage</span>
+        <span class="more">From finding root causes with SQL queries and C# debugging.</span>
+        <small>Catalyst Healthcare</small>
+      </div>
+      <div class="res r5 span2">
+        <b data-to="100" data-suf="+">100+</b>
+        <span class="what">automated tests debugged with Claude</span>
+        <span class="more">AI-assisted failure investigation.</span>
+        <small>AI-assisted testing</small>
+      </div>
     </div>
+
+    <h3 class="also-h">Along the way</h3>
+    <ul class="also">
+      <li><b data-to="15" data-suf="+">15+</b><span>Checkly checks that alert Slack</span></li>
+      <li><b data-to="30" data-suf="+">30+</b><span>UI and API regression tests built</span></li>
+      <li><b data-to="5" data-suf="+">5+</b><span>repositories where I shaped QA strategy</span></li>
+      <li><b data-to="4" data-suf="+">4+</b><span>engineers mentored</span></li>
+      <li><b data-to="3" data-suf="">3</b><span>analysts supervised</span></li>
+      <li class="plain"><b aria-hidden="true">&#10004;</b><span>Started the Colorado QA department and wrote its first testing processes</span></li>
+    </ul>
   </div></section>
 
   <section id="projects" class="band alt" data-test aria-labelledby="projects-h">
@@ -633,7 +698,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   // numbers count up once
   function countUp(){
     if(reduce)return;
-    [].slice.call(document.querySelectorAll('.res b[data-to]')).forEach(function(b){
+    [].slice.call(document.querySelectorAll('[data-to]')).forEach(function(b){
       var to=+b.dataset.to,suf=b.dataset.suf,start=null,dur=900;
       function tick(t){
         if(start===null)start=t;
