@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean There | Order ahead</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#f6efe3;color:#2b1d12;display:grid;place-items:center;min-height:100vh}
+  main{background:#fff;border:2px solid #2b1d12;border-radius:16px;padding:28px;width:min(420px,92vw);box-shadow:6px 6px 0 #c8401a}
+  h1{margin:0 0 4px;font-size:1.6rem}
+  p.lede{margin:0 0 20px;color:#6b5640}
+  label{display:block;font-weight:600;margin:14px 0 4px}
+  input,select{width:100%;padding:10px;border:2px solid #2b1d12;border-radius:8px;font:inherit}
+  dl{margin:20px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+  dt{color:#6b5640} dd{margin:0;text-align:right}
+  dt.total,dd.total{font-weight:800;font-size:1.15rem;color:#2b1d12;border-top:2px solid #2b1d12;padding-top:8px;margin-top:6px}
+  button{margin-top:20px;width:100%;padding:12px;font:inherit;font-weight:800;background:#c8401a;color:#fff;border:2px solid #2b1d12;border-radius:10px;cursor:pointer}
+  .msg{min-height:1.4em;margin:12px 0 0;font-weight:600}
+  #email-error{color:#b3261e}
+  #confirmation{color:#1d7a4d}
+</style>
+</head>
+<body>
+<main>
+  <h1>Bean There</h1>
+  <p class="lede">Order ahead and skip the line.</p>
+  <form id="order" novalidate>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email">
+    <p id="email-error" class="msg" role="alert"></p>
+
+    <label for="drink">Drink</label>
+    <select id="drink" name="drink">
+      <option value="latte">Latte</option>
+      <option value="cold-brew">Cold brew</option>
+      <option value="mocha">Mocha</option>
+    </select>
+
+    <label for="qty">Quantity</label>
+    <input id="qty" name="qty" type="number" min="1" max="20" value="1">
+
+    <dl>
+      <dt>Subtotal</dt><dd id="subtotal">$4.50</dd>
+      <dt>Tax</dt><dd id="tax">$0.36</dd>
+      <dt class="total">Total</dt><dd class="total" id="total">$4.86</dd>
+    </dl>
+
+    <button type="submit" id="submit-order">Place order</button>
+    <p id="confirmation" class="msg" role="status"></p>
+  </form>
+</main>
+<script>
+  const PRICES = { latte: 4.5, 'cold-brew': 5.0, mocha: 5.5 };
+  const TAX_RATE = 0.08;
+  const money = (n) => '$' + n.toFixed(2);
+  const form = document.getElementById('order');
+
+  function update() {
+    const qty = Math.max(1, Number(form.qty.value) || 1);
+    const subtotal = PRICES[form.drink.value] * qty;
+    const tax = subtotal * TAX_RATE;
+    document.getElementById('subtotal').textContent = money(subtotal);
+    document.getElementById('tax').textContent = money(tax);
+    document.getElementById('total').textContent = money(subtotal + tax);
+  }
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const error = document.getElementById('email-error');
+    const done = document.getElementById('confirmation');
+    error.textContent = '';
+    done.textContent = '';
+    if (!form.email.value.includes('@')) {
+      error.textContent = 'Enter your email';
+      return;
+    }
+    done.textContent = 'Thanks! Order #1042 is on its way.';
+  });
+  update();
+</script>
+</body>
+</html>

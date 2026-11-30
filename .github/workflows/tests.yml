@@ -27,3 +27,39 @@ jobs:
           name: site-playwright-report
           path: playwright-report/
           retention-days: 7
+
+  demo:
+    name: heal-demo tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: heal-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Suite passes on a clean checkout
+        run: npx playwright test
+      - name: Every scenario still breaks the suite, and reset fixes it
+        run: |
+          for scenario in renamed-button changed-label tax-bug; do
+            node scripts/scenario.mjs break "$scenario"
+            if npx playwright test; then
+              echo "Scenario $scenario did not break the suite"; exit 1
+            fi
+            if node scripts/failures.mjs; then
+              echo "failures.mjs reported success for $scenario"; exit 1
+            fi
+            node scripts/scenario.mjs reset
+          done
+          npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: demo-test-results
+          path: heal-demo/test-results/
+          retention-days: 7

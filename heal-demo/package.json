@@ -1,0 +1,13 @@
+{
+  "name": "heal-demo",
+  "private": true,
+  "description": "A clean-room demo of a Claude skill that heals failing Playwright tests.",
+  "scripts": {
+    "test": "playwright test",
+    "failures": "node scripts/failures.mjs",
+    "scenario": "node scripts/scenario.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}
