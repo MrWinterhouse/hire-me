@@ -31,6 +31,7 @@ test.describe('home page', () => {
     const strip = page.getByLabel('At a glance');
     await expect(strip).toContainText('Remote');
     await expect(strip).toContainText('Immediately');
+    await expect(strip).toContainText('JavaScript');
   });
 
   test('every email link goes to the right address', async ({ page }) => {
