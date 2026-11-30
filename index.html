@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>John Winterhouse | Quality Engineer</title>
-<meta name="description" content="AI-driven quality engineer with 9+ years of experience. I build Playwright and API test suites, and a Claude skill that fixes failing tests and opens the pull request.">
+<title>John Winterhouse | Quality Engineer, Remote</title>
+<meta name="description" content="Remote quality, test and automation engineer with 9+ years of experience. Playwright, TypeScript and Claude. Available to start immediately.">
+<link rel="canonical" href="https://mrwinterhouse.github.io/hire-me/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="John Winterhouse | Quality Engineer">
-<meta property="og:description" content="9+ years building automated testing. Playwright, TypeScript, CI/CD, and a Claude skill that heals failing tests. Open to new roles.">
+<meta property="og:title" content="John Winterhouse | Quality Engineer, Remote">
+<meta property="og:url" content="https://mrwinterhouse.github.io/hire-me/">
+<meta property="og:image" content="https://mrwinterhouse.github.io/hire-me/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="John Winterhouse. I keep test suites green so teams can ship. Remote, available now.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="9+ years building automated testing. Playwright, TypeScript, CI/CD and AI-assisted test repair. Remote and available now.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -57,6 +64,7 @@ h1,h2,h3{font-family:var(--head)}
 .hero .lede{font-size:1.2rem;color:#CFE5DE;max-width:46ch;margin:0 0 30px}
 .hero .lede strong{color:#fff;font-weight:700}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .actions .btn{padding:14px 18px}
 .btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--cream);color:var(--cream);transition:transform .12s ease,background .12s ease}
 .btn.primary{background:var(--ember);border-color:var(--ember);color:#fff;box-shadow:4px 4px 0 var(--gold)}
 .btn.primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--gold)}
@@ -180,11 +188,67 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 .score .mark{color:var(--term-pass)}
 .score.done{background:var(--term-pass);color:#06251a;border-color:#06251a;font-weight:700}
 .score.done .mark{color:#06251a}
+.score{opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.score.show{opacity:1;transform:none;pointer-events:auto}
 .score.pop{animation:pop .45s}
 @keyframes pop{40%{transform:scale(1.12)}}
 
+[hidden]{display:none!important}
+.proj a{color:var(--ember);font-weight:700}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:28px 0 0;max-width:540px}
+.glance div{border-left:3px solid var(--gold);padding-left:12px}
+.glance dt{font-size:.82rem;color:#A9D3C8;font-weight:500}
+.glance dd{margin:2px 0 0;font-weight:700;color:var(--cream);line-height:1.35}
+.glance .dot{display:inline-block;margin-right:8px;vertical-align:middle}
+
+/* looking for */
+.looking-wrap{padding:60px 0 0}
+.looking{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 44px;align-items:center;background:var(--gold);border:2px solid var(--ink);border-radius:22px;padding:36px;box-shadow:9px 9px 0 var(--ink)}
+.looking h2{color:var(--ink);margin:0 0 10px}
+.looking p{margin:0 0 20px;font-size:1.15rem;color:var(--ink);max-width:44ch}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px;padding:0}
+.roles li{list-style:none;background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:5px 16px;font-family:var(--head);font-weight:800;font-size:1.1rem;box-shadow:3px 3px 0 var(--ink)}
+.looking .actions .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--cream);box-shadow:4px 4px 0 var(--ember)}
+.looking .actions .btn.ghost{color:var(--ink);border-color:var(--ink)}
+.looking .actions .btn.ghost:hover{background:rgba(0,0,0,.08)}
+.terms{margin:0;padding:22px 24px;list-style:none;background:var(--cream);border:2px solid var(--ink);border-radius:16px}
+.terms li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:2px dashed var(--track)}
+.terms li:last-child{border-bottom:0}
+.terms li::before{content:"\2714";color:var(--pass);font-weight:800}
+.terms b{font-family:var(--head);font-size:1.1rem;color:var(--teal)}
+.terms span{display:block;color:var(--muted);font-size:.95rem}
+
+/* first 30 days */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.step{background:#FFFAEF;border:2px solid var(--ink);border-radius:18px;padding:22px 24px 26px;box-shadow:6px 6px 0 var(--c)}
+.step:nth-child(1){--c:var(--gold)}
+.step:nth-child(2){--c:var(--sky)}
+.step:nth-child(3){--c:var(--peach)}
+.step .pill{display:inline-block;margin-bottom:12px;padding:2px 12px;border:2px solid var(--ink);border-radius:99px;font-weight:700;font-size:.85rem;background:var(--c)}
+.step h3{margin:0 0 8px;font-size:1.3rem;line-height:1.2;letter-spacing:-.01em;color:var(--teal)}
+.step p{margin:0;color:var(--muted)}
+
+/* writing */
+.write{display:block;max-width:760px;text-decoration:none;background:#FFFAEF;border:2px solid var(--ink);border-radius:18px;padding:26px 28px 28px;box-shadow:7px 7px 0 var(--ember);transition:transform .12s}
+.write:hover{transform:translate(-2px,-2px)}
+.write h3{margin:0 0 8px;font-size:1.45rem;line-height:1.2;color:var(--teal)}
+.write p{margin:0 0 12px;color:var(--muted)}
+.write span{font-weight:700;color:var(--ember)}
+.write-links{margin:22px 0 0;color:var(--muted)}
+.write-links a{color:var(--ember);font-weight:700}
+
+/* footer */
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.foot img{display:block;height:20px}
+.foot a{color:var(--teal2);font-weight:600}
+
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;gap:44px;padding:28px 0 28px}
+  .looking{grid-template-columns:1fr;padding:26px 22px}
+  .looking-wrap{padding-top:44px}
+  .glance{grid-template-columns:1fr 1fr;gap:14px 16px}
   .proj{grid-template-columns:1fr;padding:26px 22px 28px}
   .job{grid-template-columns:36px minmax(0,1fr);column-gap:10px}
   .node{grid-column:1;grid-row:1 / span 2}
@@ -197,7 +261,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ln,.btn,.chip,.tbtn,.res,.bug,.node::after,.node i{transition:none}
+  .ln,.btn,.chip,.tbtn,.res,.bug,.node::after,.node i,.write,.score{transition:none}
   .term.shake,.score.pop,.die.rolling{animation:none}
 }
 </style>
@@ -223,9 +287,15 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
           <p class="lede">I'm a quality engineer with <strong>9+ years</strong> of automation experience across UI, API and backend. I use Claude to write, maintain and <strong>repair tests</strong>, including a skill I built that investigates a failure, fixes it and opens the pull request.</p>
           <div class="actions">
             <a class="btn primary" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email me</a>
+            <a class="btn ghost" data-book href="mailto:Jwinterhouse3@gmail.com?subject=Intro%20call&body=Hi%20John%2C%0A%0AI%27d%20like%20to%20set%20up%20a%20quick%20call.%20These%20times%20work%20for%20me%3A%0A">Book a call</a>
             <a class="btn ghost" href="John-Winterhouse-Resume.pdf">Download my resume</a>
           </div>
-          <p class="status"><span class="dot" aria-hidden="true"></span>Open to new roles. Based in Colorado.</p>
+          <dl class="glance" aria-label="At a glance">
+            <div><dt>Looking for</dt><dd>Quality, Test or Automation Engineer</dd></div>
+            <div><dt>Setup</dt><dd>Remote, based in Colorado</dd></div>
+            <div><dt>Available</dt><dd><span class="dot" aria-hidden="true"></span>Immediately</dd></div>
+            <div><dt>Stack</dt><dd>Playwright, TypeScript, C#</dd></div>
+          </dl>
           <div class="roll">
             <button class="die" id="die" type="button" aria-label="Roll the die for a fact about John"></button>
             <p class="fact" id="fact" aria-live="polite">Roll the die for a fact about me.</p>
@@ -249,6 +319,29 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C200 64 420 4 700 30 S1160 62 1440 22 V60 H0Z" fill="#FBF3E2"/></svg>
 </div>
 
+  <div class="looking-wrap" id="looking">
+    <div class="wrap">
+      <div class="looking">
+        <div>
+          <h2>What I'm looking for</h2>
+          <p>A remote role on a team that wants automation built well and kept healthy. I can start right away.</p>
+          <ul class="roles" aria-label="Roles">
+            <li>Quality Engineer</li><li>Test Engineer</li><li>Automation Engineer</li>
+          </ul>
+          <div class="actions">
+            <a class="btn primary" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email me</a>
+            <a class="btn ghost" data-book href="mailto:Jwinterhouse3@gmail.com?subject=Intro%20call&body=Hi%20John%2C%0A%0AI%27d%20like%20to%20set%20up%20a%20quick%20call.%20These%20times%20work%20for%20me%3A%0A">Book a call</a>
+          </div>
+        </div>
+        <ul class="terms">
+          <li><div><b>Remote</b><span>Based in Colorado, Mountain Time</span></div></li>
+          <li><div><b>Available now</b><span>Ready to start as soon as we agree</span></div></li>
+          <li><div><b>9+ years</b><span>UI, API and backend test automation</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
   <section id="results" class="band" data-test aria-labelledby="results-h">
   <div class="wrap">
     <h2 id="results-h">What I've delivered</h2>
@@ -271,7 +364,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
         <h3>A Claude skill that fixes failing tests</h3>
         <ul class="tags"><li>Claude Skills</li><li>Playwright</li><li>Git</li></ul>
       </div>
-      <p>I built a custom <strong>/heal</strong> skill. It investigates a failing test, reads the application code, writes and validates a fix, creates a Git branch and submits a pull request. Test maintenance stops eating the sprint.</p>
+      <p>I built a custom <strong>/heal</strong> skill. It investigates a failing test, reads the application code, writes and validates a fix, creates a Git branch and submits a pull request. Test maintenance stops eating the sprint. <a href="https://github.com/MrWinterhouse/hire-me/tree/main/heal-demo">See a clean-room demo.</a></p>
     </article>
 
     <article class="proj"><span class="stamp" aria-hidden="true">Tested ✔</span>
@@ -369,6 +462,29 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     </div>
   </div></section>
 
+  <section id="first30" class="band alt" aria-labelledby="f30-h">
+  <div class="wrap">
+    <h2 id="f30-h">My first 30 days</h2>
+    <p class="sub">How I'd start on your team.</p>
+    <div class="steps">
+      <article class="step">
+        <span class="pill">Week 1</span>
+        <h3>Listen and read</h3>
+        <p>I learn the product, read the existing tests and CI setup, and ask developers and product managers what breaks most. I find out which tests the team trusts and which they ignore.</p>
+      </article>
+      <article class="step">
+        <span class="pill">Weeks 2 and 3</span>
+        <h3>Fix what hurts most</h3>
+        <p>I pick the loudest pain, usually flaky tests or slow runs, and fix it. I send a first pull request early so the team can see how I work.</p>
+      </article>
+      <article class="step">
+        <span class="pill">Week 4</span>
+        <h3>Show the numbers and a plan</h3>
+        <p>I measure run time, flake rate and coverage, then write a one-page plan: what to automate next, in what order, and how we'll know it worked.</p>
+      </article>
+    </div>
+  </div></section>
+
   <section id="skills" class="band mint" data-test aria-labelledby="skills-h">
   <div class="wrap">
     <h2 id="skills-h">Tools I use</h2>
@@ -382,6 +498,19 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
       <div><dt>Quality engineering</dt><dd>Automation architecture, QA strategy, regression and performance testing, defect triage, root cause analysis, synthetic monitoring, code review, mentoring, Agile/Scrum</dd></div>
     </dl>
   </div></section>
+<section id="writing" class="band" aria-labelledby="write-h">
+  <div class="wrap">
+    <h2 id="write-h">Writing</h2>
+    <p class="sub">How I think about AI in testing.</p>
+    <a class="write" href="writing/heal-skill.html">
+      <h3>How a test-healing skill works</h3>
+      <p>What a Claude skill that fixes failing tests actually does, the rules it must never break, and the point where it stops and hands the problem to a person.</p>
+      <span>Read the article</span>
+    </a>
+    <p class="write-links">Want to see it run? <a href="https://github.com/MrWinterhouse/hire-me/tree/main/heal-demo">Try the demo repo.</a></p>
+  </div>
+</section>
+
 <section class="contact" id="contact" data-test aria-labelledby="contact-h">
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C200 64 420 4 700 30 S1160 62 1440 22 V60 H0Z" fill="#FBF3E2"/></svg>
   <div class="wrap">
@@ -389,18 +518,33 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     <p class="sub">If you need someone who can build automation, keep it healthy and teach the team how, send me an email.</p>
     <div class="actions">
       <a class="btn primary" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email me</a>
+      <a class="btn ghost" data-book href="mailto:Jwinterhouse3@gmail.com?subject=Intro%20call&body=Hi%20John%2C%0A%0AI%27d%20like%20to%20set%20up%20a%20quick%20call.%20These%20times%20work%20for%20me%3A%0A">Book a call</a>
       <a class="btn ghost" href="John-Winterhouse-Resume.pdf">Download my resume</a>
       <a class="btn ghost" href="https://github.com/MrWinterhouse">See my GitHub</a>
+      <a class="btn ghost" data-li hidden href="#">Connect on LinkedIn</a>
     </div>
   </div>
 </section>
 
-<div class="wrap"><footer>John Winterhouse, Colorado. <span class="joke">Works on my machine. Tested on yours, too.</span></footer></div>
+<div class="wrap"><footer class="foot">
+  <span>John Winterhouse, Colorado. <span class="joke">Works on my machine. Tested on yours, too.</span></span>
+  <span><a href="https://github.com/MrWinterhouse/hire-me/actions/workflows/tests.yml"><img src="https://github.com/MrWinterhouse/hire-me/actions/workflows/tests.yml/badge.svg" alt="Status of the automated tests that run on this site"></a></span>
+</footer></div>
 <a class="score" id="score" href="#contact" role="status" aria-live="polite"><span class="mark" aria-hidden="true">✔</span><span id="scoreText">0/5 sections passing</span></a>
 
 <script>
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Fill these in to switch the buttons on. Until then "Book a call" opens an email.
+  var LINKS={linkedin:'',booking:''};
+  [].forEach.call(document.querySelectorAll('[data-book]'),function(a){
+    if(LINKS.booking){a.href=LINKS.booking;a.target='_blank';a.rel='noopener';}
+  });
+  [].forEach.call(document.querySelectorAll('[data-li]'),function(a){
+    if(LINKS.linkedin){a.href=LINKS.linkedin;a.target='_blank';a.rel='noopener';a.hidden=false;}
+  });
+
   var term=document.getElementById('term');
   var body=document.getElementById('termBody');
   var chip=document.getElementById('chip');
@@ -495,6 +639,10 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   }else{
     tests.forEach(pass);
   }
+
+  // show the scoreboard once the visitor has scrolled past the top of the page
+  function toggleScore(){score.classList.toggle('show',window.scrollY>360);}
+  window.addEventListener('scroll',toggleScore,{passive:true});toggleScore();
 
   // numbers count up once
   function countUp(){

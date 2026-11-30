@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a test-healing skill works | John Winterhouse</title>
+<meta name="description" content="What a Claude skill that fixes failing tests actually does, the rules it must never break, and where it stops.">
+<link rel="canonical" href="https://mrwinterhouse.github.io/hire-me/writing/heal-skill.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a test-healing skill works">
+<meta property="og:description" content="What a Claude skill that fixes failing tests does, the rules it must never break, and where it stops.">
+<meta property="og:url" content="https://mrwinterhouse.github.io/hire-me/writing/heal-skill.html">
+<meta property="og:image" content="https://mrwinterhouse.github.io/hire-me/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF3E2;--cream2:#F3E7CC;--teal:#0A3534;--teal2:#1B6B66;--ember:#C8401A;--gold:#F2B33D;--ink:#1B2A28;--muted:#566562;
+  --head:"Bricolage Grotesque","Schibsted Grotesk",system-ui,sans-serif;--sans:"Schibsted Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:1.15rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:3px solid var(--ember);outline-offset:3px;border-radius:4px}
+.band{background-color:var(--teal);background-image:radial-gradient(rgba(255,255,255,.08) 1.2px,transparent 1.2px);background-size:24px 24px;color:var(--cream);padding:22px 0 54px}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+.back{display:inline-block;color:#BBD9D0;text-decoration:none;font-weight:500;margin-bottom:34px}
+.back:hover{color:var(--cream);text-decoration:underline;text-underline-offset:4px}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(2.1rem,5.4vw,3.2rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 14px}
+.meta{margin:0;color:#BBD9D0;font-size:1rem}
+article{padding:44px 0 30px}
+h2{font-family:var(--head);font-weight:800;font-size:1.7rem;line-height:1.15;letter-spacing:-.02em;color:var(--teal);margin:46px 0 12px}
+p{margin:0 0 18px}
+ol,ul{padding-left:1.3em;margin:0 0 18px}
+li{margin-bottom:8px}
+code{font-family:var(--mono);font-size:.88em;background:var(--cream2);padding:1px 6px;border-radius:5px}
+a{color:var(--ember);font-weight:700}
+.rules{list-style:none;padding:0}
+.rules li{background:#FFFAEF;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;margin-bottom:14px;box-shadow:4px 4px 0 var(--gold)}
+.rules b{font-family:var(--head);color:var(--teal);font-size:1.1rem}
+.note{background:#DCEBE5;border:2px solid var(--ink);border-radius:14px;padding:16px 20px;font-size:1.02rem}
+.end{border-top:2px dashed #D9C79B;margin-top:44px;padding-top:26px}
+footer{padding:10px 0 60px;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <a class="back" href="../index.html">&larr; John Winterhouse</a>
+    <h1>How a test-healing skill works</h1>
+    <p class="meta">By John Winterhouse. November 2026.</p>
+  </div>
+</header>
+
+<main class="wrap">
+<article>
+  <p>Automated tests fail for two very different reasons. Either the product has a bug, or the test no longer matches the product. A button got renamed. A label changed. An element moved.</p>
+  <p>The first kind of failure is the test doing its job. The second kind is maintenance work, and it eats a surprising amount of a quality engineer's week. I've built a Claude skill that handles the second kind, and this is how I think about making one safe to use.</p>
+
+  <h2>What it does</h2>
+  <ol>
+    <li><strong>Runs the suite and reads the failures.</strong> It starts from the test report, not from a guess.</li>
+    <li><strong>Sorts each failure.</strong> Is this a stale locator, a timing problem, bad test data, or a real product bug?</li>
+    <li><strong>Investigates.</strong> It looks at the error, the trace and screenshots, the application code and the recent changes that touched that screen.</li>
+    <li><strong>Fixes the test, not the product.</strong> For a renamed button, that means updating the locator.</li>
+    <li><strong>Proves the fix.</strong> It reruns the failing test several times, then the whole suite.</li>
+    <li><strong>Opens a pull request.</strong> A branch, a commit and a write-up of what it found, so a person can review it.</li>
+  </ol>
+
+  <h2>The rules it must never break</h2>
+  <p>A tool that makes red tests green is easy to build. A tool that makes them green for the right reasons takes rules.</p>
+  <ul class="rules">
+    <li><b>Never weaken an assertion.</b> If the test expected a total of $42 and the app now shows $41, the skill doesn't change the expected number. That's a bug report.</li>
+    <li><b>Never hide a failure.</b> No skipping tests, no blanket retries and no longer timeouts just to get a pass.</li>
+    <li><b>Never merge its own work.</b> It opens a pull request and stops. A person reviews every change.</li>
+    <li><b>Stop at a product bug.</b> If the cause is in the application, the skill writes up the evidence and leaves the tests alone.</li>
+    <li><b>Limit its attempts.</b> If two honest tries don't fix a failure, it reports what it learned instead of flailing.</li>
+    <li><b>Show its evidence.</b> Every pull request says what failed, why it believes that, what changed and what it left alone.</li>
+  </ul>
+
+  <h2>Where it helps and where it doesn't</h2>
+  <p>It helps most with locator drift: renamed IDs, changed button text and moved elements. These are common, boring and cheap to verify, which makes them a good fit.</p>
+  <p>It helps less with real regressions, flaky infrastructure and product decisions. Those need a person who understands the intent. The goal isn't to remove people from testing. It's to spend their time on the failures that need judgment.</p>
+
+  <h2>Try it yourself</h2>
+  <p>I rebuilt a small version of this from scratch as a demo. It has a toy checkout app, a Playwright suite, scripts that break the app on purpose, and the skill itself. One of the scenarios is a real bug, so you can see the skill refuse to touch the tests.</p>
+  <p><a href="https://github.com/MrWinterhouse/hire-me/tree/main/heal-demo">Open the demo repo</a></p>
+  <p class="note">The demo is built from scratch on a toy app. It isn't based on any employer's code or systems.</p>
+
+  <div class="end">
+    <p><strong>I'm looking for a remote Quality, Test or Automation Engineer role and can start right away.</strong> <a href="../index.html#contact">Get in touch</a>.</p>
+  </div>
+</article>
+</main>
+<div class="wrap"><footer>John Winterhouse, Colorado.</footer></div>
+</body>
+</html>
