@@ -90,6 +90,17 @@ test.describe('home page', () => {
     expect(res.headers()['content-type']).toBe('image/png');
   });
 
+  test('result tiles lift without tilting, so their text stays crisp', async ({ page }) => {
+    await page.goto('/');
+    const tile = page.locator('.res').first();
+    await tile.scrollIntoViewIfNeeded();
+    expect(await tile.evaluate((el) => getComputedStyle(el).transform)).toBe('none');
+    await tile.hover();
+    await expect
+      .poll(() => tile.evaluate((el) => getComputedStyle(el).transform))
+      .toBe('matrix(1, 0, 0, 1, -2, -2)');
+  });
+
   test('images have alt text', async ({ page }) => {
     await page.goto('/');
     const missing = await page.locator('img:not([alt])').count();
