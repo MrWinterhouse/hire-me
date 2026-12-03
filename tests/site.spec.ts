@@ -77,6 +77,8 @@ test.describe('home page', () => {
       await expect(page.locator('.results')).toContainText(text);
     }
     await expect(page.locator('.also li')).toHaveCount(6);
+    await expect(page.getByRole('heading', { name: 'Quality Engineer II', exact: true })).toBeVisible();
+    await expect(page.locator('body')).not.toContainText('AI-Quality Engineer');
     await expect(page.locator('.results')).not.toContainText('backend coverage');
     await expect(page.locator('.results')).not.toContainText('debugged with Claude');
     await expect(page.locator('#projects')).toContainText('100+ automated tests');
@@ -153,6 +155,8 @@ test.describe('interactive bits', () => {
       await page.evaluate((top) => window.scrollTo(0, top), y);
       await page.waitForTimeout(120);
     }
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(200);
     await expect(page.locator('#scoreText')).toContainText('5/5 passing', { timeout: 5_000 });
   });
 

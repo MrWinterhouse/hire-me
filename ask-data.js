@@ -33,7 +33,7 @@
     ['results-top', 'ai-use', 'availability'], [['See his results', '#results']]);
   e('summary', 'hire', 'Can you give me a quick summary of John?',
     ['summary', 'summarize', 'who is john', 'about john', 'tell me about john', 'overview', 'introduce', 'in a nutshell', 'elevator pitch', 'bio'],
-    'John Winterhouse is an AI-driven quality engineer with 9+ years of experience building automated tests for UI, API, integration and backend applications. He works with Playwright, TypeScript, JavaScript and C#, uses Claude to write and repair tests, and has led and mentored other engineers. He is based in Colorado and looking for a remote role.',
+    'John Winterhouse is an AI-native quality engineer with 9+ years of experience building automated tests for UI, API, integration and backend applications. He works with Playwright, TypeScript, JavaScript and C#, uses Claude and agentic workflows to write, repair and expand tests, and has led and mentored other engineers. He is based in Colorado and looking for a remote role.',
     ['why-hire', 'roles-seeking', 'career-path']);
   e('strengths', 'hire', 'What are John\'s biggest strengths?',
     ['strength', 'strengths', 'good at', 'best at', 'excels', 'greatest'],
@@ -49,7 +49,7 @@
     ['career-path', 'gofundme', 'summary']);
   e('career-path', 'hire', 'What has John\'s career path looked like?',
     ['career path', 'career progression', 'career history', 'work history', 'employment history', 'timeline', 'progression', 'promoted', 'promotion', 'jobs'],
-    '2016: Senior Tester at Dire Wolf Digital. 2017: Test Engineer at Catalyst Healthcare, where he started the Colorado QA department. 2021: Technical Quality Analyst at Connect for Health Colorado, promoted to supervisor in September 2021. 2023: AI-Quality Engineer II at GoFundMe, until October 2026.',
+    '2016: Senior Tester at Dire Wolf Digital. 2017: Test Engineer at Catalyst Healthcare, where he started the Colorado QA department. 2021: Technical Quality Analyst at Connect for Health Colorado, promoted to supervisor in September 2021. 2023: Quality Engineer II at GoFundMe, until October 2026.',
     ['dire-wolf', 'catalyst', 'connect', 'gofundme'], [['See the timeline', '#experience']]);
   e('best-achievements', 'hire', 'What are John\'s top achievements?',
     ['achievement', 'accomplishment', 'proud', 'biggest win', 'greatest', 'highlight', 'impact'],
@@ -123,7 +123,7 @@
     ['roles-seeking', 'devs', 'mentoring']);
   e('story', 'role', 'What is John\'s story?',
     ['story', 'background', 'his journey', 'how did john get into', 'got into testing', 'got into qa', 'origin'],
-    'He started as a Senior Tester on a mobile card game, then started the Colorado QA department at Catalyst Healthcare, then moved up from analyst to supervisor at Connect for Health Colorado, then joined GoFundMe as an AI-Quality Engineer. Read the full version in the My story section.',
+    'He started as a Senior Tester on a mobile card game, then started the Colorado QA department at Catalyst Healthcare, then moved up from analyst to supervisor at Connect for Health Colorado, then joined GoFundMe as a Quality Engineer. Read the full version in the My story section.',
     ['career-path', 'laid-off'], [['Read the story', '#story']]);
   e('first-job', 'role', 'What was John\'s first QA job?',
     ['first job', 'first qa job', 'first testing job', 'started in testing', 'started his career', 'entry level'],
@@ -141,7 +141,7 @@
   /* ---------- AI in testing ---------- */
   e('ai-use', 'ai', 'How does John use AI in his testing?',
     ['use ai', 'uses ai', 'ai in testing', 'ai assisted', 'ai-assisted', 'ai driven', 'ai-driven', 'artificial intelligence', 'ai workflow', 'llm'],
-    'He uses Claude to turn requirements into test cases, write and refine Playwright UI and REST API tests in TypeScript, and troubleshoot failures. At GoFundMe he used it across 100+ automated tests. He also built a Claude skill that repairs failing tests on its own.',
+    'He uses Claude across the testing lifecycle: turning Jira tickets and manual test cases into Playwright UI and REST API tests in TypeScript, finding gaps in coverage, catching edge cases in existing tests, and investigating failures. At GoFundMe he used it across 100+ automated tests. He also built a Claude skill that repairs failing tests on its own.',
     ['heal-skill', 'ai-tests', 'ai-trust']);
   e('heal-skill', 'ai', 'What is the /heal skill?',
     ['heal', 'heal skill', 'test healing', 'self healing', 'self-healing', 'autonomous test', 'repair tests', 'claude skill', 'fix failing tests', 'auto fix'],
@@ -171,27 +171,43 @@
     ['test llm', 'testing ai products', 'ai evaluation', 'evals', 'prompt testing', 'test ai features', 'test chatbot', 'model evaluation', 'guardrails'],
     'His resume focuses on using AI to do testing, such as writing and repairing tests. It does not list testing AI products themselves, so ask him about that directly.',
     ['ai-use', 'contact'], [EMAIL]);
+  e('ai-coverage', 'ai', 'Can John use AI to find missing test coverage?',
+    ['missing coverage', 'coverage gaps', 'coverage gap', 'edge cases', 'edge case', 'overlooked', 'review existing tests', 'inspect application code', 'improve regression coverage'],
+    'Yes. He has Claude inspect the application code for areas with no tests and review existing automation for edge cases that were overlooked, then identifies where regression coverage can improve. He checks and refines what it suggests.',
+    ['ai-tests', 'ai-trust', 'jira']);
+  e('jira', 'ai', 'Can John turn Jira tickets into automated tests?',
+    ['jira', 'jira tickets', 'acceptance criteria', 'manual test cases', 'user stories', 'tickets', 'requirements', 'convert manual'],
+    'Yes. At GoFundMe he used Claude to convert Jira tickets, acceptance criteria and existing manual test cases into Playwright UI and REST API automation in TypeScript, then validated and refined the results for accuracy and maintainability.',
+    ['ai-tests', 'ai-coverage', 'playwright']);
+  e('agentic', 'ai', 'What agentic workflows has John built?',
+    ['agentic', 'agentic workflow', 'agentic workflows', 'agent', 'agents', 'autonomous', 'ai native', 'ai-native', 'end to end agentic', 'multi step ai'],
+    'His main one is the /heal skill: it finds failing Playwright tests, investigates the root cause in the errors and the application code, implements a fix, reruns the tests, creates a Git branch and submits a pull request. That is an end-to-end workflow for test maintenance and defect resolution.',
+    ['heal-skill', 'heal-how', 'ai-trust']);
+  e('s3', 'ai', 'How does John use AWS S3 in testing?',
+    ['s3', 'aws s3', 'test results storage', 'store results', 'artifacts', 'aws'],
+    'Test results from the automation runs go to AWS S3, and his quality dashboard reads them from there to show failures, flaky tests, Lighthouse performance and coverage across repositories.',
+    ['dashboard', 'docker']);
   e('dashboard', 'ai', 'What is the AI-driven quality dashboard?',
     ['dashboard', 'quality dashboard', 'visualiz', 'metrics', 'lighthouse', 'coverage dashboard', 'monitoring dashboard', 'reporting'],
-    'A centralized dashboard John built with Claude. It shows test failures, flaky tests, Lighthouse performance and code coverage in one place, so the team can see the health of the test suite at a glance.',
+    'A centralized dashboard John built with Claude. It pulls automation results from AWS S3 and shows failing tests, flaky tests, Lighthouse performance and code coverage across multiple repositories, so the team can see the health of the test suite at a glance.',
     ['checkly', 'flaky', 'ai-use']);
   e('checkly', 'ai', 'What are the Checkly synthetic checks?',
     ['checkly', 'synthetic', 'synthetic monitoring', 'synthetic checks', 'slack', 'alerts', 'production monitoring', 'uptime', 'monitor production'],
-    'John set up 15+ Checkly synthetic checks for critical application workflows, with Slack notifications when one fails. They catch broken workflows in real environments, not just in the test pipeline.',
+    'John set up 15+ AI-assisted Checkly synthetic checks for critical application workflows, with Slack notifications when one fails. They catch broken workflows in real environments, not just in the test pipeline.',
     ['dashboard', 'results-top']);
 
   /* ---------- Experience ---------- */
   e('gofundme', 'work', 'What did John do at GoFundMe?',
     ['gofundme', 'go fund me', 'most recent job', 'last job', 'current job', 'previous job', 'latest role', 'ai-quality engineer', 'san diego'],
-    'AI-Quality Engineer II from January 2023 to October 2026. He built and maintained automated UI and REST API tests with Playwright and Postman across multiple environments, ran overnight regression in CI/CD, shaped QA strategy and tooling across 5+ repositories, and mentored 4+ engineers.',
+    'Quality Engineer II from January 2023 to October 2026. He engineered 100+ automated UI and REST API tests with Playwright and TypeScript, used Claude to speed up test creation and find coverage gaps, built the /heal skill and a quality dashboard fed by AWS S3 test results, moved regression into overnight CI/CD runs, added 15+ Checkly checks with Slack alerts, and mentored 4+ engineers.',
     ['gf-ci', 'ai-use', 'laid-off']);
   e('gf-ci', 'work', 'How did John improve CI/CD at GoFundMe?',
     ['overnight', 'overnight regression', 'nightly', 'nightly run', 'regression in ci', 'manual initiation', 'hours saved', 'saved hours', 'ci improvement', 'smoke test', 'smoke testing'],
     'He moved regression into the CI/CD pipelines so it runs overnight and nobody has to start it by hand. That saved 8+ hours on every regression run. When the automated run became part of the release process, it also saved 30 minutes of smoke testing per release.',
     ['cicd', 'gofundme', 'hours-saved']);
-  e('gf-strategy', 'work', 'Did John help set QA strategy at GoFundMe?',
-    ['qa strategy', 'tooling decisions', 'architecture decisions', 'strategy at gofundme', 'repositories', 'repos at gofundme', '5 repositories'],
-    'Yes. He contributed to QA strategy, automation architecture and tooling decisions across 5+ repositories.',
+  e('gf-strategy', 'work', 'Did John work across multiple repositories at GoFundMe?',
+    ['multiple repositories', 'tooling decisions', 'repositories', 'repos at gofundme', '5 repositories', 'many repos', 'monorepo'],
+    'Yes. His quality reporting covered 5+ repositories, combining automation results from AWS S3 into one view of failures, flaky tests, Lighthouse performance and coverage.',
     ['strategy', 'architecture']);
   e('connect', 'work', 'What did John do at Connect for Health Colorado?',
     ['connect for health', 'connect for health colorado', 'cfhc', 'denver job', 'quality analyst', 'supervisor job'],
@@ -199,7 +215,7 @@
     ['supervisor', 'testcomplete', 'results-top']);
   e('supervisor', 'work', 'What did John do as a supervisor?',
     ['supervisor', 'supervised', 'supervise', 'lead teams', 'led teams', 'lead people', 'led people', 'team of three', 'three analysts', 'led a team', 'managed', 'manager', 'management', 'team lead', 'direct reports'],
-    'He supervised 3 Quality Analysts across functional, regression, automation, load and performance testing. He also led defect investigations across 3+ repositories and mentored the analysts in building and maintaining automated regression tests.',
+    'He supervised 3 Quality Analysts across functional, regression and automation testing. He also led defect investigations across 3+ repositories and mentored the analysts in building and maintaining automated regression tests.',
     ['lead-style', 'mentoring', 'connect']);
   e('testcomplete', 'work', 'What did John automate with TestComplete?',
     ['testcomplete', 'test complete', '30 automated', 'xpath', 'multi-factor', 'multi factor', 'mfa', '2fa', 'external website', 'external workflows'],
@@ -231,7 +247,7 @@
     ['career-path']);
   e('company-size', 'work', 'Has John worked in different team sizes?',
     ['team size', 'startup', 'large company', 'small team', 'big company', 'enterprise', 'company size'],
-    'His resume does not say, but his roles range from starting a QA department at Catalyst Healthcare to supervising a team of three, to working across 5+ repositories at GoFundMe. Ask him for details.',
+    'His resume does not say, but his roles range from starting a QA department at Catalyst Healthcare to supervising a team of three, to reporting on quality across 5+ repositories at GoFundMe. Ask him for details.',
     ['career-path', 'contact'], [EMAIL]);
 
   /* ---------- Skills and tools ---------- */
@@ -285,7 +301,7 @@
     ['typescript', 'csharp', 'contact'], [EMAIL]);
   e('perf', 'skill', 'Has John done performance or load testing?',
     ['performance', 'performance testing', 'load testing', 'load test', 'stress', 'speed', 'scalability', 'lighthouse', 'web vitals'],
-    'Yes. At Connect for Health Colorado his team did load and performance testing, and he has built a dashboard that tracks Lighthouse performance scores.',
+    'Performance testing is on his resume, and he built a dashboard that tracks Lighthouse performance scores across repositories. For load testing in particular, ask him directly.',
     ['dashboard', 'connect']);
   e('regression', 'skill', 'How does John approach regression testing?',
     ['regression', 'regression suite', 'regression testing', 'smoke test', 'release testing', 'release confidence', 'release readiness'],
@@ -297,11 +313,11 @@
     ['playwright', 'ai-tools'], [['See all tools', '#skills']]);
   e('architecture', 'skill', 'Can John design a test automation framework?',
     ['automation architecture', 'framework', 'test framework', 'design a framework', 'page object', 'architecture', 'build a framework', 'test design'],
-    'Yes. Automation architecture is on his resume, and at GoFundMe he contributed to architecture and tooling decisions across 5+ repositories. At Connect for Health Colorado he also set consistent automation practices by moving the whole suite to XPath-based element identification.',
+    'Yes. Automation architecture is on his resume, and he mentored engineers on it at GoFundMe. At Connect for Health Colorado he also set consistent automation practices by moving the whole suite to XPath-based element identification.',
     ['gf-strategy', 'strategy', 'testcomplete']);
   e('strategy', 'skill', 'Does John have QA strategy experience?',
     ['strategy', 'test strategy', 'test plan', 'test planning', 'qa planning', 'roadmap', 'quality strategy'],
-    'Yes. He owned test planning and automation at Catalyst Healthcare, started that location\'s QA process, and contributed to QA strategy at GoFundMe. By day 90 on a team he shares a one-page plan with what to automate next and how to know it worked.',
+    'Yes. He owned test planning and automation at Catalyst Healthcare, started that location\'s QA process, and listed QA strategy among his skills. By day 90 on a team he shares a one-page plan with what to automate next and how to know it worked.',
     ['qa-dept', 'gf-strategy', 'first-30']);
   e('sdet', 'skill', 'Does John have SDET experience?',
     ['sdet', 'software development engineer in test', 'developer in test', 'sde in test', 'test developer', 'software engineer in test'],
@@ -345,7 +361,7 @@
     ['mentoring', 'testcomplete']);
   e('lead-style', 'lead', 'What is John\'s leadership style?',
     ['leadership', 'leadership style', 'management style', 'lead by', 'technical leader', 'leader', 'lead a team', 'team player'],
-    'Hands-on and teaching-first. His resume describes him as a proven technical leader: he supervised 3 analysts, reviewed about half of a QA team\'s pull requests, and mentored engineers on design and debugging rather than just handing out tasks.',
+    'Hands-on and teaching-first. His resume shows it: he supervised 3 analysts, reviewed about half of a QA team\'s pull requests, and mentored engineers on design and debugging rather than just handing out tasks.',
     ['supervisor', 'mentoring']);
   e('devs', 'lead', 'How does John work with developers?',
     ['developers', 'engineers', 'work with devs', 'collaborate', 'collaboration', 'cross functional', 'cross-functional', 'product managers', 'communication', 'stakeholders', 'partner with'],
@@ -371,7 +387,7 @@
     ['devs', 'career-path']);
   e('test-types', 'how', 'What types of testing has John done?',
     ['types of testing', 'kinds of testing', 'functional', 'integration', 'unit', 'system testing', 'ui testing', 'acceptance', 'uat', 'testing types'],
-    'Functional, regression, UI, API, integration, end-to-end, backend and database, load and performance, and synthetic monitoring. He has also supervised teams doing all of these.',
+    'Functional, regression, UI, API, integration, end-to-end, backend and database, performance, and synthetic monitoring. He has supervised teams doing functional, regression and automation testing.',
     ['regression', 'perf', 'checkly']);
 
   /* ---------- Education ---------- */
