@@ -281,7 +281,7 @@
     ['playwright', 'sql', 'backend']);
   e('sql', 'skill', 'Does John know SQL and databases?',
     ['sql', 'database', 'databases', 'postgres', 'postgresql', 'db', 'queries', 'data validation', 'database validation', 'backend data'],
-    'Yes. He queries and validates SQL databases, including PostgreSQL. At Catalyst Healthcare he used SQL queries to investigate defects and find their root causes.',
+    'Yes. He queries and validates SQL databases, including PostgreSQL. At Catalyst Healthcare he queried and validated SQL databases to investigate defects and increase backend test coverage by 30%.',
     ['backend', 'root-cause', 'api-testing']);
   e('backend', 'skill', 'Can John test backend systems?',
     ['backend', 'back end', 'back-end', 'server side', 'integration', 'integration testing', 'services'],
