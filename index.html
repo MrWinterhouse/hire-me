@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>John Winterhouse | Quality Engineer, Remote</title>
-<meta name="description" content="Remote quality, test and automation engineer with 9+ years of experience. Playwright, TypeScript and Claude. Available to start immediately.">
+<title>John Winterhouse | Quality Engineer, SDET, QA Automation (Remote)</title>
+<meta name="description" content="Remote quality engineer, SDET and QA automation engineer with 9+ years of experience. Playwright, TypeScript, JavaScript and AI-assisted testing with Claude. Available to start immediately.">
 <link rel="canonical" href="https://mrwinterhouse.github.io/hire-me/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="John Winterhouse | Quality Engineer, Remote">
+<meta property="og:title" content="John Winterhouse | Quality Engineer, SDET, QA Automation (Remote)">
 <meta property="og:url" content="https://mrwinterhouse.github.io/hire-me/">
 <meta property="og:image" content="https://mrwinterhouse.github.io/hire-me/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="John Winterhouse. I keep test suites green so teams can ship. Remote, available now.">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:description" content="9+ years building automated testing. Playwright, TypeScript, CI/CD and AI-assisted test repair. Remote and available now.">
+<meta property="og:description" content="9+ years building automated testing. Playwright, TypeScript, JavaScript, CI/CD and AI-assisted testing with Claude. Remote and available now.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Schibsted+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -260,8 +260,16 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 .foot img{display:block;height:20px}
 .foot a{color:var(--teal2);font-weight:600}
 
+/* my story */
+.story{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:44px;align-items:start;margin-top:30px}
+.story-text p{margin:0 0 18px;font-size:1.12rem;max-width:60ch}
+.story-text a{color:var(--ember);font-weight:700}
+.quote{margin:0;background:var(--gold);border:2px solid var(--ink);border-radius:20px;padding:32px 30px;box-shadow:8px 8px 0 var(--ink)}
+.quote p{margin:0;font-family:var(--head);font-weight:800;font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+
 @media (max-width:820px){
   .hero{grid-template-columns:1fr;gap:44px;padding:28px 0 28px}
+  .story{grid-template-columns:1fr;gap:30px}
   .looking{grid-template-columns:1fr;padding:26px 22px}
   .looking-wrap{padding-top:44px}
   .glance{grid-template-columns:1fr 1fr;gap:14px 16px}
@@ -299,6 +307,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
         <a href="#results">Results</a>
         <a href="#projects">AI projects</a>
         <a href="#experience">Experience</a>
+        <a href="#story">My story</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
@@ -313,10 +322,10 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
             <a class="btn ghost" href="John-Winterhouse-Resume.pdf">Download my resume</a>
           </div>
           <dl class="glance" aria-label="At a glance">
-            <div><dt>Looking for</dt><dd>Quality, Test or Automation Engineer</dd></div>
+            <div><dt>Looking for</dt><dd>Quality Engineer, QA Automation, SDET or Test Engineer</dd></div>
             <div><dt>Setup</dt><dd>Remote, based in Colorado</dd></div>
             <div><dt>Available</dt><dd><span class="dot" aria-hidden="true"></span>Immediately</dd></div>
-            <div><dt>Stack</dt><dd>Playwright, TypeScript, JavaScript, C#</dd></div>
+            <div><dt>Stack</dt><dd>Playwright, TypeScript, JavaScript, C#, and AI-assisted testing with Claude</dd></div>
           </dl>
           <div class="roll">
             <button class="die" id="die" type="button" aria-label="Roll the die for a fact about John"></button>
@@ -348,7 +357,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
           <h2>What I'm looking for</h2>
           <p>A remote role on a team that wants automation built well and kept healthy. I can start right away.</p>
           <ul class="roles" aria-label="Roles">
-            <li>Quality Engineer</li><li>Test Engineer</li><li>Automation Engineer</li>
+            <li>Quality Engineer</li><li>QA Automation Engineer</li><li>SDET</li><li>Test Engineer</li><li>Automation Engineer</li>
           </ul>
           <div class="actions">
             <a class="btn primary" href="mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role">Email me</a>
@@ -358,6 +367,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
           <li><div><b>Remote</b><span>Based in Colorado, Mountain Time</span></div></li>
           <li><div><b>Available now</b><span>Ready to start as soon as we agree</span></div></li>
           <li><div><b>9+ years</b><span>UI, API and backend test automation</span></div></li>
+          <li><div><b>AI-assisted testing</b><span>I use Claude to write, maintain and repair tests</span></div></li>
         </ul>
       </div>
     </div>
@@ -559,6 +569,24 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
       <div><dt>Quality engineering</dt><dd>Automation architecture, QA strategy, regression and performance testing, defect triage, root cause analysis, synthetic monitoring, code review, mentoring, Agile/Scrum</dd></div>
     </dl>
   </div></section>
+  <section id="story" class="band alt" aria-labelledby="story-h">
+  <div class="wrap">
+    <h2 id="story-h">My story</h2>
+    <div class="story">
+      <div class="story-text">
+        <p>In 2016 I joined Dire Wolf Digital as a Senior Tester and led mobile testing for the Eternal Card Game.</p>
+        <p>In 2017 I moved to Catalyst Healthcare, where I started the Colorado QA department and wrote its first testing processes.</p>
+        <p>Then came two years at Connect for Health Colorado. I went from analyst to supervisor, led a team of three and cut automated test run time by 33%.</p>
+        <p>In 2023 I joined GoFundMe as an AI-Quality Engineer. I built Playwright and API tests, moved regression into overnight CI/CD runs and used AI to write and repair tests.</p>
+        <p>On October 20, I was let go. Since then I've kept showing up, kept improving and kept looking for the right team.</p>
+        <p>I want a remote role on a team that wants automation built well and kept healthy. If that sounds like yours, <a href="#contact">I'd love to talk</a>.</p>
+      </div>
+      <blockquote class="quote">
+        <p>I'm not giving up, and I'm certainly not sitting still.</p>
+      </blockquote>
+    </div>
+  </div></section>
+
 <section id="writing" class="band" aria-labelledby="write-h">
   <div class="wrap">
     <h2 id="write-h">Writing</h2>

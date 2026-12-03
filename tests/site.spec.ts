@@ -17,7 +17,7 @@ test.describe('home page', () => {
   test('loads with the right title and headline', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/');
-    await expect(page).toHaveTitle(/John Winterhouse/);
+    await expect(page).toHaveTitle(/John Winterhouse.*SDET/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('I keep test suites green so teams can ship.');
     expect(errors).toEqual([]);
   });
@@ -27,11 +27,15 @@ test.describe('home page', () => {
     const glance = page.getByRole('list', { name: 'Roles' });
     await expect(glance.getByText('Quality Engineer')).toBeVisible();
     await expect(glance.getByText('Test Engineer')).toBeVisible();
-    await expect(glance.getByText('Automation Engineer')).toBeVisible();
+    await expect(glance.getByText('QA Automation Engineer')).toBeVisible();
+    await expect(glance.getByText('SDET')).toBeVisible();
+    await expect(glance.getByText('Automation Engineer', { exact: true })).toBeVisible();
     const strip = page.getByLabel('At a glance');
     await expect(strip).toContainText('Remote');
     await expect(strip).toContainText('Immediately');
     await expect(strip).toContainText('JavaScript');
+    await expect(strip).toContainText('SDET');
+    await expect(strip).toContainText('AI-assisted testing');
   });
 
   test('every email link goes to the right address', async ({ page }) => {
@@ -74,6 +78,16 @@ test.describe('home page', () => {
     }
     await expect(page.locator('.also li')).toHaveCount(6);
     await expect(page.getByRole('heading', { name: 'My first 30 days' })).toBeVisible();
+  });
+
+  test('tells John\'s story, with a link on to contact', async ({ page }) => {
+    await page.goto('/');
+    const story = page.locator('#story');
+    await expect(story.getByRole('heading', { name: 'My story' })).toBeVisible();
+    for (const text of ['Dire Wolf Digital', 'Catalyst Healthcare', 'Connect for Health Colorado', 'GoFundMe']) {
+      await expect(story).toContainText(text);
+    }
+    await expect(story.getByRole('link', { name: /love to talk/ })).toHaveAttribute('href', '#contact');
   });
 
   test('has no horizontal scroll', async ({ page }) => {
