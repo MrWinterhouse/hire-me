@@ -295,6 +295,37 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   .ln,.btn,.chip,.tbtn,.res,.bug,.node::after,.node i,.write,.score{transition:none}
   .term.shake,.score.pop,.die.rolling{animation:none}
 }
+
+/* ask the bot */
+.ask-launch{position:fixed;right:16px;bottom:16px;z-index:12;font:700 .95rem var(--sans);background:var(--ember);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:12px 20px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.ask-launch:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.ask-launch.open{background:var(--ink)}
+.ask-panel{position:fixed;right:16px;bottom:76px;z-index:12;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.ask-panel[hidden]{display:none}
+.ask-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px;background:var(--gold);border-bottom:2px solid var(--ink)}
+.ask-head h2{margin:0;font:800 1.15rem var(--head);letter-spacing:-.01em}
+.ask-head p{margin:2px 0 0;font-size:.8rem;color:var(--ink)}
+.ask-x{flex:none;font:700 .85rem var(--sans);background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+.ask-log{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;border:2px solid var(--ink);border-radius:16px;font-size:.93rem;line-height:1.45}
+.msg p{margin:0}
+.msg.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.msg.you{align-self:flex-end;background:var(--teal2);color:#fff;border-bottom-right-radius:4px}
+.msg-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.msg-links a{color:var(--ember);font-weight:700}
+.ask-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chip-q,.browse-q{font:600 .8rem var(--sans);text-align:left;background:var(--cream2);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.chip-q:hover,.browse-q:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.ask-form{display:flex;gap:8px;padding:10px 16px;border-top:2px solid var(--ink);background:#fff}
+.ask-form input{flex:1;min-width:0;font:inherit;font-size:.95rem;padding:9px 12px;border:2px solid var(--ink);border-radius:12px;background:var(--cream);color:var(--ink)}
+.ask-form button{font:700 .9rem var(--sans);background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:12px;padding:0 16px;cursor:pointer}
+.ask-browse{border-top:2px solid var(--ink);background:var(--cream2);font-size:.85rem}
+.ask-browse summary{cursor:pointer;padding:9px 16px;font-weight:700}
+.ask-list{max-height:220px;overflow-y:auto;padding:0 16px 12px}
+.browse-group h3{margin:10px 0 6px;font:800 .85rem var(--head)}
+.browse-group{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ask-launch:focus-visible,.ask-x:focus-visible,.chip-q:focus-visible,.browse-q:focus-visible,.ask-form input:focus-visible,.ask-form button:focus-visible,.ask-browse summary:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+@media (max-width:560px){.ask-panel{right:8px;left:8px;width:auto;bottom:70px;height:calc(100vh - 90px)}.ask-launch{right:12px;bottom:12px;padding:11px 16px}}
 </style>
 </head>
 <body>
@@ -619,6 +650,20 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   <span><a href="https://github.com/MrWinterhouse/hire-me/actions/workflows/tests.yml"><img src="https://github.com/MrWinterhouse/hire-me/actions/workflows/tests.yml/badge.svg" alt="Status of the automated tests that run on this site"></a></span>
 </footer></div>
 <a class="score" id="score" href="#contact" role="status" aria-live="polite"><span class="mark" aria-hidden="true">✔</span><span id="scoreText">0/5 sections passing</span></a>
+
+<button class="ask-launch" id="askLaunch" type="button" aria-expanded="false" aria-controls="askPanel">Ask about John</button>
+<section class="ask-panel" id="askPanel" role="dialog" aria-labelledby="askTitle" hidden>
+  <div class="ask-head">
+    <div><h2 id="askTitle">Ask about John</h2><p>A scripted bot with <span id="askCount">0</span> answers from his resume. Not AI, and tested.</p></div>
+    <button class="ask-x" id="askClose" type="button" aria-label="Close the chat">Close</button>
+  </div>
+  <div class="ask-log" id="askLog" role="log" aria-live="polite"></div>
+  <div class="ask-chips" id="askChips"></div>
+  <details class="ask-browse" id="askBrowse"><summary>Browse all questions</summary><div class="ask-list" id="askList"></div></details>
+  <form class="ask-form" id="askForm"><input id="askInput" type="text" autocomplete="off" placeholder="Ask a question" aria-label="Your question"><button type="submit">Send</button></form>
+</section>
+<script src="ask-data.js"></script>
+<script src="ask.js"></script>
 
 <script>
 (function(){

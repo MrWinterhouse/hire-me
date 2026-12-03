@@ -177,3 +177,106 @@ test.describe('writing page', () => {
     await expect(page).toHaveURL(/writing\/heal-skill\.html$/);
   });
 });
+
+test.describe('ask the bot', () => {
+  test('opens, answers a starter question and offers related ones', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ask about John' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.locator('#askChips .chip-q', { hasText: 'Why should we hire John?' }).click();
+    await expect(page.locator('#askLog .msg.bot').last()).toContainText('builds automation, keeps it healthy');
+    await expect(page.locator('#askChips .chip-q').first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test('answers typed questions, including different wording', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ask about John' }).click();
+    const cases: [string, string][] = [
+      ['do you know sql', 'PostgreSQL'],
+      ['when can he start', 'Right away'],
+      ['can he work from home', 'remote role'],
+      ['does he know python', 'None of those are on his resume'],
+      ['is the bot tested', 'every question in its list returns its own answer'],
+    ];
+    for (const [q, a] of cases) {
+      await page.locator('#askInput').fill(q);
+      await page.locator('#askInput').press('Enter');
+      await expect(page.locator('#askLog .msg.bot').last()).toContainText(a);
+    }
+  });
+
+  test('says it does not know instead of making something up', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ask about John' }).click();
+    await page.locator('#askInput').fill('what is the weather on mars');
+    await page.locator('#askInput').press('Enter');
+    const last = page.locator('#askLog .msg.bot').last();
+    await expect(last).toContainText('I do not have an answer for that one');
+    await expect(last.getByRole('link', { name: 'Email John' })).toHaveAttribute('href', new RegExp(`mailto:${EMAIL}`));
+  });
+
+  test('does not run HTML typed into it', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ask about John' }).click();
+    await page.locator('#askInput').fill('<img src=x onerror=window.__pwned=1>');
+    await page.locator('#askInput').press('Enter');
+    await expect(page.locator('#askLog .msg.you').last()).toContainText('<img src=x');
+    expect(await page.evaluate(() => (window as any).__pwned)).toBeUndefined();
+  });
+
+  test('every question returns its own answer and every link and related question is real', async ({ page }) => {
+    await page.goto('/');
+    const report = await page.evaluate(() => {
+      const A = (window as any).AskJohn;
+      const bad: string[] = [];
+      const ids = new Set<string>();
+      for (const d of A.data) {
+        if (ids.has(d.id)) bad.push('duplicate id ' + d.id);
+        ids.add(d.id);
+        const m = A.match(d.title);
+        if (!m || m.id !== d.id) bad.push('title of ' + d.id + ' returned ' + (m && m.id));
+        for (const r of d.r) if (!A.byId[r]) bad.push(d.id + ' relates to missing ' + r);
+        if (!d.a || d.a.length < 20) bad.push(d.id + ' has no real answer');
+        for (const [label, href] of d.l) {
+          if (!label || !href) bad.push(d.id + ' has an empty link');
+          if (href.startsWith('#') && !document.querySelector(href)) bad.push(d.id + ' links to missing section ' + href);
+        }
+      }
+      return { count: A.data.length, bad };
+    });
+    expect(report.count).toBeGreaterThanOrEqual(90);
+    expect(report.bad).toEqual([]);
+  });
+
+  test('never shares a phone number and keeps facts that match the resume', async ({ page }) => {
+    await page.goto('/');
+    const text = await page.evaluate(() => (window as any).AskJohn.data.map((d: any) => d.a).join(' '));
+    expect(text).not.toMatch(/\d{3}[-.\s]?\d{3}[-.\s]?\d{4}/);
+    for (const fact of ['33%', '5+ hours', '20%+', '30%', '100+', '15+ Checkly', 'June 2015', 'October 20, 2026']) {
+      expect(text).toContain(fact);
+    }
+  });
+
+  test('browse list shows every question and works on a phone-sized screen', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ask about John' }).click();
+    const total = await page.evaluate(() => (window as any).AskJohn.data.length);
+    await page.getByText('Browse all questions').click();
+    await expect(page.locator('#askList .browse-q')).toHaveCount(total);
+    await page.locator('#askList .browse-q', { hasText: 'Is this chatbot even tested?' }).click();
+    await expect(page.locator('#askLog .msg.bot').last()).toContainText('Playwright tests');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    expect(overflow).toBe(false);
+  });
+
+  test('closes with Escape and returns focus to the button', async ({ page }) => {
+    await page.goto('/');
+    const btn = page.getByRole('button', { name: 'Ask about John' });
+    await btn.click();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await expect(btn).toBeFocused();
+  });
+});
