@@ -73,11 +73,14 @@ test.describe('home page', () => {
   test('shows all five jobs and the key results', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.job')).toHaveCount(5);
-    for (const text of ['5+ hrs', '33%', '20%+', '30%', '100+']) {
+    for (const text of ['8+ hrs', '33%', '20%+', '30 min', '24 hrs', '16 hrs']) {
       await expect(page.locator('.results')).toContainText(text);
     }
     await expect(page.locator('.also li')).toHaveCount(6);
-    await expect(page.getByRole('heading', { name: 'My first 30 days' })).toBeVisible();
+    await expect(page.locator('.results')).not.toContainText('backend coverage');
+    await expect(page.locator('.results')).not.toContainText('debugged with Claude');
+    await expect(page.locator('#projects')).toContainText('100+ automated tests');
+    await expect(page.getByRole('heading', { name: 'My 30, 60 and 90 day plan' })).toBeVisible();
   });
 
   test('tells John\'s story, with a link on to contact', async ({ page }) => {
@@ -254,7 +257,7 @@ test.describe('ask the bot', () => {
     await page.goto('/');
     const text = await page.evaluate(() => (window as any).AskJohn.data.map((d: any) => d.a).join(' '));
     expect(text).not.toMatch(/\d{3}[-.\s]?\d{3}[-.\s]?\d{4}/);
-    for (const fact of ['33%', '5+ hours', '20%+', '30%', '100+', '15+ Checkly', 'June 2015', 'October 20, 2026']) {
+    for (const fact of ['33%', '24 hours to 16', '8+ hours', '30 minutes', '20%+', '100+', '15+ Checkly', 'June 2015', 'October 20, 2026']) {
       expect(text).toContain(fact);
     }
   });

@@ -134,7 +134,7 @@ h2{font-size:clamp(1.9rem,3.8vw,2.7rem);line-height:1.08;letter-spacing:-.025em;
 .res.span3 b{font-size:3.8rem}
 .bars{margin-top:16px}
 .barrow{display:flex;align-items:center;gap:12px;margin-top:8px}
-.barrow em{flex:none;width:52px;font-style:normal;font-size:.85rem;font-weight:700}
+.barrow em{flex:none;width:112px;font-style:normal;font-size:.85rem;font-weight:700}
 .barrow i{display:block;height:16px;border-radius:8px;border:2px solid #fff;background:rgba(255,255,255,.3)}
 .barrow.after i{background:var(--gold);border-color:var(--ink)}
 
@@ -412,36 +412,30 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
       <div class="res r1 span3">
         <b data-to="33" data-suf="%">33%</b>
         <span class="what">shorter automated test runs</span>
-        <div class="bars" role="img" aria-label="Run time after the change is about two thirds of what it was before">
-          <div class="barrow"><em>Before</em><i style="width:100%"></i></div>
-          <div class="barrow after"><em>After</em><i style="width:67%"></i></div>
+        <div class="bars" role="img" aria-label="Run time dropped from 24 hours to 16 hours">
+          <div class="barrow"><em>Before: 24 hrs</em><i style="width:100%"></i></div>
+          <div class="barrow after"><em>After: 16 hrs</em><i style="width:67%"></i></div>
         </div>
-        <span class="more">Across 4 application areas.</span>
+        <span class="more">Full automated regression across 4 application areas.</span>
         <small>Connect for Health Colorado</small>
       </div>
       <div class="res r2 span3">
-        <b data-to="5" data-suf="+ hrs">5+ hrs</b>
-        <span class="what">of manual testing time saved</span>
+        <b data-to="8" data-suf="+ hrs">8+ hrs</b>
+        <span class="what">saved on every regression run</span>
         <span class="more">I moved regression into CI/CD to run overnight, so nobody has to start it by hand.</span>
         <small>GoFundMe</small>
       </div>
-      <div class="res r3 span2">
+      <div class="res r3 span3">
         <b data-to="20" data-suf="%+">20%+</b>
         <span class="what">more automated test coverage</span>
-        <span class="more">While supervising 3 analysts.</span>
+        <span class="more">From automating tests for new features, while supervising 3 analysts.</span>
         <small>Connect for Health Colorado</small>
       </div>
-      <div class="res r4 span2">
-        <b data-to="30" data-suf="%">30%</b>
-        <span class="what">more backend coverage</span>
-        <span class="more">From finding root causes with SQL queries and C# debugging.</span>
-        <small>Catalyst Healthcare</small>
-      </div>
-      <div class="res r5 span2">
-        <b data-to="100" data-suf="+">100+</b>
-        <span class="what">automated tests debugged with Claude</span>
-        <span class="more">AI-assisted failure investigation.</span>
-        <small>AI-assisted testing</small>
+      <div class="res r4 span3">
+        <b data-to="30" data-suf=" min">30 min</b>
+        <span class="what">of smoke testing saved per release</span>
+        <span class="more">Once the automated run was part of our release process, nobody had to do the smoke test by hand.</span>
+        <small>GoFundMe</small>
       </div>
     </div>
 
@@ -499,7 +493,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
         <p class="org">GoFundMe, San Diego, California</p>
         <ul>
           <li>Built and maintained automated UI and REST API tests across multiple environments with Playwright and Postman.</li>
-          <li>Moved overnight regression into CI/CD, which removed manual test starts and saved 5+ hours of testing time.</li>
+          <li>Moved overnight regression into CI/CD, which removed manual test starts and saved 8+ hours on every regression run and 30 minutes of smoke testing per release.</li>
           <li>Helped shape QA strategy, automation architecture and tooling across 5+ repositories.</li>
           <li>Mentored 4+ engineers on test design, frameworks and debugging.</li>
         </ul>
@@ -514,7 +508,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
         <p class="org">Connect for Health Colorado, Denver</p>
         <ul>
           <li>Supervised 3 analysts across functional, regression, automation, load and performance testing.</li>
-          <li>Grew automated coverage by 20%+ and cut automated run time by 33% across 4 application areas.</li>
+          <li>Grew automated coverage by 20%+ by testing new features, and cut automated run time by 33%, from 24 hours to 16, across 4 application areas.</li>
           <li>Led front-end and back-end defect investigations across 3+ repositories, found root causes and coordinated fixes.</li>
         </ul>
       </div>
@@ -545,7 +539,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
           <li>Started the Colorado QA department and wrote its first testing processes.</li>
           <li>Owned test planning and automation across web, mobile and backend applications.</li>
           <li>Built functional and regression automation with SpecFlow, Selenium WebDriver and C# on 2+ applications.</li>
-          <li>Used SQL queries and C# debugging to find root causes and raise backend coverage by 30%.</li>
+          <li>Used SQL queries and C# debugging to find the root causes of defects.</li>
         </ul>
       </div>
     </div>
@@ -564,25 +558,25 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     </div>
   </div></section>
 
-  <section id="first30" class="band alt" aria-labelledby="f30-h">
+  <section id="plan" class="band alt" aria-labelledby="plan-h">
   <div class="wrap">
-    <h2 id="f30-h">My first 30 days</h2>
+    <h2 id="plan-h">My 30, 60 and 90 day plan</h2>
     <p class="sub">How I'd start on your team.</p>
     <div class="steps">
       <article class="step">
-        <span class="pill">Week 1</span>
-        <h3>Listen and read</h3>
-        <p>I learn the product, read the existing tests and CI setup, and ask developers and product managers what breaks most. I find out which tests the team trusts and which they ignore.</p>
+        <span class="pill">Days 1 to 30</span>
+        <h3>Listen, learn and fix one thing</h3>
+        <p>I learn the product, read the existing tests and CI setup, and ask developers and product managers what breaks most. I find out which tests the team trusts and which they ignore. Then I fix the loudest pain, usually a flaky test or a slow run, and send a first pull request early so the team can see how I work.</p>
       </article>
       <article class="step">
-        <span class="pill">Weeks 2 and 3</span>
-        <h3>Fix what hurts most</h3>
-        <p>I pick the loudest pain, usually flaky tests or slow runs, and fix it. I send a first pull request early so the team can see how I work.</p>
+        <span class="pill">Days 31 to 60</span>
+        <h3>Measure and stabilize</h3>
+        <p>I measure run time, flake rate and coverage so we have a baseline. I stabilize the flaky tests, put regression into CI/CD to run overnight if it isn't already, and add automated tests for new features as they ship. I set up a simple view of failures and flakes so the whole team can see them.</p>
       </article>
       <article class="step">
-        <span class="pill">Week 4</span>
-        <h3>Show the numbers and a plan</h3>
-        <p>I measure run time, flake rate and coverage, then write a one-page plan: what to automate next, in what order, and how we'll know it worked.</p>
+        <span class="pill">Days 61 to 90</span>
+        <h3>Scale and teach</h3>
+        <p>I automate the next priorities from a one-page plan, add smoke checks to the release process, and write down how the suite works. I pair with teammates and review their test pull requests so the team can carry it forward. At day 90 I share the numbers and a plan for the next quarter.</p>
       </article>
     </div>
   </div></section>

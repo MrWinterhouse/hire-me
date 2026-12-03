@@ -53,7 +53,7 @@
     ['dire-wolf', 'catalyst', 'connect', 'gofundme'], [['See the timeline', '#experience']]);
   e('best-achievements', 'hire', 'What are John\'s top achievements?',
     ['achievement', 'accomplishment', 'proud', 'biggest win', 'greatest', 'highlight', 'impact'],
-    'A few that stand out: 33% shorter automated test runs across 4 application areas, 5+ hours of manual testing removed by overnight CI/CD runs, 20%+ more automated coverage, 30% more backend coverage, starting a QA department from scratch, and building a Claude skill that repairs failing tests and opens the pull request.',
+    'A few that stand out: automated test runs cut from 24 hours to 16 (33%), 8+ hours saved on every regression run by running it overnight, 30 minutes of smoke testing saved per release, 20%+ more automated coverage from testing new features, starting a QA department from scratch, and building a Claude skill that repairs failing tests and opens the pull request.',
     ['results-top', 'heal-skill', 'catalyst'], [['See his results', '#results']]);
   e('contact', 'hire', 'How can I contact John?',
     ['contact', 'reach john', 'get in touch', 'reach out', 'email', 'e-mail', 'message john', 'talk to john', 'speak with john', 'connect with john', 'hire him', 'how to hire', 'how do i hire', 'get in contact'],
@@ -129,10 +129,10 @@
     ['first job', 'first qa job', 'first testing job', 'started in testing', 'started his career', 'entry level'],
     'Senior Tester at Dire Wolf Digital in Denver, starting in November 2016. He led mobile testing for the Eternal Card Game.',
     ['dire-wolf', 'career-path']);
-  e('first-30', 'role', 'What would John do in his first 30 days?',
-    ['first 30 days', 'first month', 'first 90', 'onboarding', 'ramp up', 'ramp-up', 'first week', 'day one', 'first thing', 'get started'],
-    'Week 1: listen and read. He learns the product, reads the tests and CI setup, and asks which tests the team trusts. Weeks 2 and 3: fix what hurts most, usually flaky tests or slow runs, and send a first pull request early. Week 4: measure run time, flake rate and coverage, then write a one-page plan.',
-    ['automate-first', 'flaky', 'devs'], [['See the plan', '#first30']]);
+  e('first-30', 'role', 'What would John do in his first 30, 60 and 90 days?',
+    ['first 30 days', '30 60 90', '30/60/90', 'thirty sixty ninety', '90 day plan', '90 days', '60 days', 'first month', 'first 90', 'onboarding', 'ramp up', 'ramp-up', 'first week', 'day one', 'first thing', 'get started', 'plan for'],
+    'Days 1 to 30: listen and learn. He reads the tests and CI setup, asks developers what breaks most, fixes the loudest pain and sends an early pull request. Days 31 to 60: measure run time, flake rate and coverage, stabilize flaky tests, run regression overnight in CI/CD and add tests for new features. Days 61 to 90: automate the next priorities, add smoke checks to the release process, document the suite, mentor teammates and share a plan for the next quarter.',
+    ['automate-first', 'flaky', 'devs'], [['See the plan', '#plan']]);
   e('automate-first', 'role', 'What would John automate first?',
     ['automate first', 'what to automate', 'prioritize', 'prioritise', 'where to start', 'priority', 'automation strategy', 'what should be automated'],
     'Whatever hurts the team most. That is usually flaky tests, slow runs or regression that someone has to start by hand. After that, he ranks the next work by risk and how often it breaks, and writes it down so the team can see the order.',
@@ -186,9 +186,9 @@
     'AI-Quality Engineer II from January 2023 to October 2026. He built and maintained automated UI and REST API tests with Playwright and Postman across multiple environments, ran overnight regression in CI/CD, shaped QA strategy and tooling across 5+ repositories, and mentored 4+ engineers.',
     ['gf-ci', 'ai-use', 'laid-off']);
   e('gf-ci', 'work', 'How did John improve CI/CD at GoFundMe?',
-    ['overnight', 'overnight regression', 'nightly', 'nightly run', 'regression in ci', 'manual initiation', 'hours saved', 'saved hours', 'ci improvement'],
-    'He moved regression into the CI/CD pipelines so it runs overnight. Nobody has to start it by hand, which saved 5+ hours of testing time.',
-    ['cicd', 'gofundme']);
+    ['overnight', 'overnight regression', 'nightly', 'nightly run', 'regression in ci', 'manual initiation', 'hours saved', 'saved hours', 'ci improvement', 'smoke test', 'smoke testing'],
+    'He moved regression into the CI/CD pipelines so it runs overnight and nobody has to start it by hand. That saved 8+ hours on every regression run. When the automated run became part of the release process, it also saved 30 minutes of smoke testing per release.',
+    ['cicd', 'gofundme', 'hours-saved']);
   e('gf-strategy', 'work', 'Did John help set QA strategy at GoFundMe?',
     ['qa strategy', 'tooling decisions', 'architecture decisions', 'strategy at gofundme', 'repositories', 'repos at gofundme', '5 repositories'],
     'Yes. He contributed to QA strategy, automation architecture and tooling decisions across 5+ repositories.',
@@ -265,7 +265,7 @@
     ['playwright', 'sql', 'backend']);
   e('sql', 'skill', 'Does John know SQL and databases?',
     ['sql', 'database', 'databases', 'postgres', 'postgresql', 'db', 'queries', 'data validation', 'database validation', 'backend data'],
-    'Yes. He queries and validates SQL databases, including PostgreSQL. At Catalyst Healthcare, using SQL to investigate defects raised backend test coverage by 30%.',
+    'Yes. He queries and validates SQL databases, including PostgreSQL. At Catalyst Healthcare he used SQL queries to investigate defects and find their root causes.',
     ['backend', 'root-cause', 'api-testing']);
   e('backend', 'skill', 'Can John test backend systems?',
     ['backend', 'back end', 'back-end', 'server side', 'integration', 'integration testing', 'services'],
@@ -301,7 +301,7 @@
     ['gf-strategy', 'strategy', 'testcomplete']);
   e('strategy', 'skill', 'Does John have QA strategy experience?',
     ['strategy', 'test strategy', 'test plan', 'test planning', 'qa planning', 'roadmap', 'quality strategy'],
-    'Yes. He owned test planning and automation at Catalyst Healthcare, started that location\'s QA process, and contributed to QA strategy at GoFundMe. In his first month on a team he writes a one-page plan with what to automate next and how to know it worked.',
+    'Yes. He owned test planning and automation at Catalyst Healthcare, started that location\'s QA process, and contributed to QA strategy at GoFundMe. By day 90 on a team he shares a one-page plan with what to automate next and how to know it worked.',
     ['qa-dept', 'gf-strategy', 'first-30']);
   e('sdet', 'skill', 'Does John have SDET experience?',
     ['sdet', 'software development engineer in test', 'developer in test', 'sde in test', 'test developer', 'software engineer in test'],
@@ -315,23 +315,23 @@
   /* ---------- Results ---------- */
   e('results-top', 'res', 'What results has John delivered?',
     ['results', 'metrics', 'numbers', 'delivered', 'accomplishments', 'measurable', 'impact', 'roi', 'outcomes', 'achieved'],
-    '33% shorter automated test runs, 5+ hours of manual testing saved, 20%+ more automated coverage, 30% more backend coverage, 100+ tests debugged with Claude, 30+ regression tests built, 15+ Checkly checks, 5+ repositories shaped, 4+ engineers mentored, 3 analysts supervised.',
+    'Automated test runs cut from 24 hours to 16 (33%), 8+ hours saved on every regression run, 30 minutes of smoke testing saved per release, and 20%+ more automated coverage from testing new features. He has also built 30+ regression tests, 15+ Checkly checks, mentored 4+ engineers and supervised 3 analysts.',
     ['speed-up', 'coverage', 'gf-ci'], [['See the results', '#results']]);
   e('speed-up', 'res', 'How did John cut test run time by 33%?',
-    ['33', '33%', 'run time', 'runtime', 'shorter test runs', 'faster tests', 'speed up tests', 'execution time', 'slow tests', 'reduce runtime', 'test duration'],
-    'At Connect for Health Colorado he reduced automated test execution runtime by 33% across 4 application areas. His resume gives the result rather than the technique, so ask him for the details in an interview.',
+    ['33', '33%', 'run time', 'runtime', 'shorter test runs', 'faster tests', 'speed up tests', 'execution time', 'slow tests', 'reduce runtime', 'test duration', '24 hours', '16 hours'],
+    'At Connect for Health Colorado he reduced automated test execution from 24 hours to 16, a 33% cut, across 4 application areas. His resume gives the result rather than the technique, so ask him for the details in an interview.',
     ['connect', 'results-top'], [EMAIL]);
   e('coverage', 'res', 'How much did John increase test coverage?',
-    ['coverage', 'test coverage', '20%', '30%', 'code coverage', 'increase coverage', 'more tests', 'expanded'],
-    'Two increases: automated coverage grew 20%+ while he supervised 3 analysts at Connect for Health Colorado, and backend coverage grew 30% at Catalyst Healthcare through SQL investigation and C# debugging.',
-    ['sql', 'connect', 'results-top']);
+    ['coverage', 'test coverage', '20%', 'code coverage', 'increase coverage', 'more tests', 'expanded'],
+    'Automated test coverage grew 20%+ at Connect for Health Colorado, from building automated tests for new features while he supervised 3 analysts.',
+    ['connect', 'results-top', 'tests-count']);
   e('tests-count', 'res', 'How many tests has John written?',
     ['how many tests', 'number of tests', '100 tests', '100+', '30+', 'test count', 'tests written', 'tests built', 'tests created'],
     'He created 30+ automated UI and API regression tests at Connect for Health Colorado. At GoFundMe he built and maintained a suite of 100+ automated tests, and used Claude to troubleshoot failures across them.',
     ['connect', 'ai-use']);
   e('hours-saved', 'res', 'How much time did John\'s automation save?',
-    ['time saved', 'hours', '5 hours', 'saved time', 'efficiency', 'productivity', 'save time', 'manual effort'],
-    '5+ hours of manual testing time at GoFundMe, from running regression overnight in CI/CD instead of by hand. He also cut automated run time by 33% at Connect for Health Colorado.',
+    ['time saved', 'hours', '8 hours', 'saved time', 'efficiency', 'productivity', 'save time', 'manual effort', '30 minutes'],
+    '8+ hours on every regression run at GoFundMe, by running regression overnight in CI/CD instead of by hand, and 30 minutes of smoke testing per release once it was part of the release process. He also cut automated run time from 24 hours to 16 at Connect for Health Colorado.',
     ['gf-ci', 'speed-up']);
 
   /* ---------- Leadership ---------- */
@@ -359,7 +359,7 @@
     ['sql', 'csharp', 'ai-use']);
   e('flaky', 'how', 'How does John handle flaky tests?',
     ['flaky', 'flakey', 'flake', 'flaky tests', 'unstable tests', 'intermittent', 'nondeterministic', 'random failures', 'unreliable tests', 'test stability'],
-    'He measures them first. His quality dashboard visualizes flaky tests, and in his first month on a team he tracks flake rate alongside run time and coverage. Then he fixes the worst ones, because a test the team ignores is worse than no test.',
+    'He measures them first. His quality dashboard visualizes flaky tests, and early on a team he sets a baseline for flake rate, run time and coverage. Then he fixes the worst ones, because a test the team ignores is worse than no test.',
     ['dashboard', 'first-30', 'heal-skill']);
   e('quality-view', 'how', 'What does John think quality engineering is?',
     ['philosophy', 'quality philosophy', 'approach to quality', 'what is quality', 'testing philosophy', 'belief', 'beliefs', 'mindset', 'approach to testing', 'how does john approach'],
