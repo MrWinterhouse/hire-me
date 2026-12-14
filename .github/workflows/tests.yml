@@ -28,6 +28,20 @@ jobs:
           path: playwright-report/
           retention-days: 7
 
+  worker:
+    name: chatbot worker tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Knowledge file is in sync with ask-data.js
+        run: node scripts/build-knowledge.mjs --check
+      - name: Worker and eval-runner tests
+        run: node --test "tests/worker/*.test.mjs"
+
   demo:
     name: heal-demo tests
     runs-on: ubuntu-latest

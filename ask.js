@@ -65,6 +65,8 @@
   var browse = document.getElementById('askBrowse');
   var closeBtn = document.getElementById('askClose');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var API = window.ASK_API || '';
+  var history = [];
   var STARTERS = ['why-hire', 'tested-bot', 'availability', 'gofundme', 'ai-use', 'tools-list'];
 
   function el(tag, cls, text) {
@@ -104,24 +106,69 @@
     });
   }
   var pending = null;
+  var busy = false;
+  var MAIL = [['Email John', 'mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role']];
+
+  function scripted(question, note) {
+    var d = match(question);
+    if (d) {
+      say((note ? note + ' ' : '') + d.a, 'bot', d.l);
+      setChips(d.r);
+    } else {
+      say((note ? note + ' ' : '') + 'I do not have an answer for that one, and I would rather say so than guess. John can answer it directly.', 'bot', MAIL);
+      setChips(STARTERS.slice(0, 4));
+    }
+    scroll();
+  }
+
+  // Asks the AI Worker. Rejects on any failure so the caller can fall back to the scripted answers.
+  function askAI(question) {
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 18000);
+    return fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: question, history: history.slice(-6) }),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      if (res.status === 429) { var e = new Error('rate'); e.rate = true; throw e; }
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!data || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('empty');
+      return data.reply;
+    });
+  }
+
   function ask(question) {
     question = question.trim();
-    if (!question) return;
+    if (!question || busy) return;
     say(question, 'you');
     input.value = '';
     clearTimeout(pending);
-    var d = match(question);
-    var reply = function () {
-      if (d) {
-        say(d.a, 'bot', d.l);
-        setChips(d.r);
-      } else {
-        say('I do not have an answer for that one, and I would rather say so than guess. John can answer it directly.', 'bot', [['Email John', 'mailto:Jwinterhouse3@gmail.com?subject=Quality%20engineering%20role']]);
-        setChips(STARTERS.slice(0, 4));
-      }
+    if (!API) {
+      var run = function () { scripted(question); };
+      if (reduce) run(); else pending = setTimeout(run, 280);
+      return;
+    }
+    busy = true;
+    form.setAttribute('aria-busy', 'true');
+    var typing = say('Thinking…', 'bot typing');
+    askAI(question).then(function (reply) {
+      typing.remove();
+      history.push({ role: 'user', content: question }, { role: 'assistant', content: reply });
+      var d = match(question);
+      say(reply, 'bot ai');
+      setChips(d ? d.r : STARTERS.slice(0, 4));
+    }).catch(function (err) {
+      typing.remove();
+      scripted(question, err && err.rate ? 'You are asking quickly, so here is a scripted answer.' : 'The AI is not available right now, so here is a scripted answer.');
+    }).then(function () {
+      busy = false;
+      form.removeAttribute('aria-busy');
       scroll();
-    };
-    if (reduce) reply(); else pending = setTimeout(reply, 280);
+    });
   }
 
   function open() {
@@ -129,7 +176,7 @@
     launcher.setAttribute('aria-expanded', 'true');
     launcher.classList.add('open');
     if (!log.children.length) {
-      say('Hi, I am a scripted bot. Ask me about John\'s experience, skills, results or availability, or pick a question below.', 'bot');
+      say(API ? 'Hi, I am an AI assistant that only answers from facts about John. Ask about his experience, skills, results or availability, or pick a question below.' : 'Hi, I am a scripted bot. Ask me about John\'s experience, skills, results or availability, or pick a question below.', 'bot');
       setChips(STARTERS);
     }
     input.focus();
@@ -150,6 +197,8 @@
   DATA.forEach(function (d) { if (cats.indexOf(d.category) === -1) cats.push(d.category); });
   var count = document.getElementById('askCount');
   if (count) count.textContent = DATA.length;
+  var sub = document.getElementById('askSub');
+  if (sub && API) sub.textContent = 'AI answers limited to facts from John\'s resume, with a scripted backup. Tested.';
   cats.forEach(function (c) {
     var g = el('div', 'browse-group');
     g.appendChild(el('h3', null, c));

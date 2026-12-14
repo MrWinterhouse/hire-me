@@ -1,0 +1,12 @@
+name = "john-hire-me-bot"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+# Browsers on these sites may call the bot. Add http://localhost:4173 only while testing locally.
+ALLOWED_ORIGINS = "https://mrwinterhouse.github.io"
+# Check the Workers AI model list and change this if the model is retired.
+MODEL = "@cf/google/gemma-4-26b-a4b-it"

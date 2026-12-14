@@ -4,7 +4,10 @@
   "description": "John Winterhouse's hiring page, with tests that run on every change.",
   "scripts": {
     "serve": "node scripts/serve.mjs . 4173",
-    "test": "playwright test"
+    "test": "playwright test",
+    "build:knowledge": "node scripts/build-knowledge.mjs",
+    "test:worker": "node --test \"tests/worker/*.test.mjs\"",
+    "eval": "node scripts/eval.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.49.1"

@@ -287,3 +287,121 @@ test.describe('ask the bot', () => {
     await expect(btn).toBeFocused();
   });
 });
+
+test.describe('ask the bot with the AI turned on', () => {
+  const API = 'https://bot.test/chat';
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript((api) => { (window as any).ASK_API = api; }, API);
+  });
+  async function openAndAsk(page: any, q: string) {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ask about John' }).click();
+    await page.locator('#askInput').fill(q);
+    await page.locator('#askInput').press('Enter');
+  }
+
+  test('shows the AI answer, sends the question and recent history', async ({ page }) => {
+    const bodies: any[] = [];
+    await page.route(API, async (route) => {
+      bodies.push(route.request().postDataJSON());
+      await route.fulfill({ json: { reply: `AI answer number ${bodies.length}` } });
+    });
+    await openAndAsk(page, 'Why hire John?');
+    await expect(page.locator('#askLog .msg.bot.ai').last()).toHaveText('AI answer number 1');
+    await page.locator('#askInput').fill('And his stack?');
+    await page.locator('#askInput').press('Enter');
+    await expect(page.locator('#askLog .msg.bot.ai').last()).toHaveText('AI answer number 2');
+    expect(bodies[0]).toEqual({ message: 'Why hire John?', history: [] });
+    expect(bodies[1].history).toEqual([
+      { role: 'user', content: 'Why hire John?' },
+      { role: 'assistant', content: 'AI answer number 1' },
+    ]);
+  });
+
+  test('says it is an AI in the header and the greeting', async ({ page }) => {
+    await page.route(API, (route) => route.fulfill({ json: { reply: 'ok' } }));
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ask about John' }).click();
+    await expect(page.locator('#askSub')).toContainText('AI answers limited to facts');
+    await expect(page.locator('#askLog .msg.bot').first()).toContainText('AI assistant');
+  });
+
+  test('shows a thinking message while it waits, then removes it', async ({ page }) => {
+    await page.route(API, async (route) => {
+      await new Promise((r) => setTimeout(r, 600));
+      await route.fulfill({ json: { reply: 'Slow answer' } });
+    });
+    await openAndAsk(page, 'Why hire John?');
+    await expect(page.locator('#askLog .msg.typing')).toBeVisible();
+    await expect(page.locator('#askLog .msg.bot.ai').last()).toHaveText('Slow answer');
+    await expect(page.locator('#askLog .msg.typing')).toHaveCount(0);
+  });
+
+  test('falls back to the scripted answer when the AI fails', async ({ page }) => {
+    for (const status of [500, 502, 403]) {
+      await page.unroute(API).catch(() => {});
+      await page.route(API, (route) => route.fulfill({ status, json: { error: 'nope' } }));
+      await openAndAsk(page, 'When can he start?');
+      const last = page.locator('#askLog .msg.bot').last();
+      await expect(last).toContainText('The AI is not available right now, so here is a scripted answer.');
+      await expect(last).toContainText('Right away');
+    }
+  });
+
+  test('falls back when the network is down or the reply is malformed', async ({ page }) => {
+    await page.route(API, (route) => route.abort());
+    await openAndAsk(page, 'Does John know SQL?');
+    await expect(page.locator('#askLog .msg.bot').last()).toContainText('PostgreSQL');
+    await page.unroute(API);
+    await page.route(API, (route) => route.fulfill({ json: { nothing: true } }));
+    await page.locator('#askInput').fill('Does John know SQL?');
+    await page.locator('#askInput').press('Enter');
+    await expect(page.locator('#askLog .msg.bot').last()).toContainText('scripted answer');
+  });
+
+  test('tells a visitor who asks too fast, and still answers from the scripted facts', async ({ page }) => {
+    await page.route(API, (route) => route.fulfill({ status: 429, json: { error: 'slow down' } }));
+    await openAndAsk(page, 'When can he start?');
+    await expect(page.locator('#askLog .msg.bot').last()).toContainText('You are asking quickly');
+    await expect(page.locator('#askLog .msg.bot').last()).toContainText('Right away');
+  });
+
+  test('says so when neither the AI nor the scripted bot knows', async ({ page }) => {
+    await page.route(API, (route) => route.fulfill({ status: 502, json: {} }));
+    await openAndAsk(page, 'what is the weather on mars');
+    const last = page.locator('#askLog .msg.bot').last();
+    await expect(last).toContainText('I do not have an answer for that one');
+    await expect(last.getByRole('link', { name: 'Email John' })).toBeVisible();
+  });
+
+  test('ignores a second question while the first is still being answered', async ({ page }) => {
+    let calls = 0;
+    await page.route(API, async (route) => {
+      calls++;
+      await new Promise((r) => setTimeout(r, 500));
+      await route.fulfill({ json: { reply: 'Only once' } });
+    });
+    await openAndAsk(page, 'Why hire John?');
+    await page.locator('#askInput').fill('A second question');
+    await page.locator('#askInput').press('Enter');
+    await expect(page.locator('#askLog .msg.bot.ai')).toHaveCount(1);
+    expect(calls).toBe(1);
+  });
+
+  test('shows AI text as plain text, never as HTML', async ({ page }) => {
+    await page.route(API, (route) => route.fulfill({ json: { reply: '<img src=x onerror=window.__pwned=1> hello' } }));
+    await openAndAsk(page, 'Why hire John?');
+    await expect(page.locator('#askLog .msg.bot.ai').last()).toContainText('<img src=x');
+    expect(await page.evaluate(() => (window as any).__pwned)).toBeUndefined();
+  });
+
+  test('stays scripted when no AI address is set', async ({ page }) => {
+    await page.addInitScript(() => { (window as any).ASK_API = ''; });
+    let called = false;
+    await page.route('**/chat', (route) => { called = true; route.abort(); });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Ask about John' }).click();
+    await expect(page.locator('#askSub')).toContainText('scripted bot');
+    expect(called).toBe(false);
+  });
+});

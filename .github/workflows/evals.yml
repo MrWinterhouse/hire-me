@@ -1,0 +1,31 @@
+name: chatbot evals
+
+# Asks the live chatbot golden and attack questions every night.
+# Needs a repository variable named EVAL_URL, for example https://john-hire-me-bot.<name>.workers.dev/chat
+# (Settings > Secrets and variables > Actions > Variables). Without it this job does nothing.
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: ${{ vars.EVAL_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run the evals
+        run: node scripts/eval.mjs --url "${{ vars.EVAL_URL }}" --delay 8000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/results.json
+          retention-days: 14

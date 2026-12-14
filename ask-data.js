@@ -44,7 +44,7 @@
     'That is a better question for John in person. This bot only knows what is on his resume and this site, so it would rather not guess. If you ask him in an interview, he will give you a straight answer.',
     ['interview', 'contact'], [EMAIL]);
   e('years', 'hire', 'How many years of experience does John have?',
-    ['years of experience', 'how many years', 'how long', 'how experienced', 'experience level', 'senior', 'seniority', 'junior'],
+    ['years of experience', 'how many years of experience', 'how many years has john been', 'how many years does john have', 'how many years has john worked', 'how long', 'how experienced', 'experience level', 'senior', 'seniority', 'junior'],
     '9+ years. He started in testing in November 2016 as a Senior Tester at Dire Wolf Digital and has worked in test automation ever since, at Catalyst Healthcare, Connect for Health Colorado and GoFundMe.',
     ['career-path', 'gofundme', 'summary']);
   e('career-path', 'hire', 'What has John\'s career path looked like?',
@@ -198,7 +198,7 @@
 
   /* ---------- Experience ---------- */
   e('gofundme', 'work', 'What did John do at GoFundMe?',
-    ['gofundme', 'go fund me', 'most recent job', 'last job', 'current job', 'previous job', 'latest role', 'ai-quality engineer', 'san diego'],
+    ['gofundme', 'go fund me', 'job title at gofundme', 'title at gofundme', 'role at gofundme', 'position at gofundme', 'most recent job', 'last job', 'current job', 'previous job', 'latest role', 'ai-quality engineer', 'san diego'],
     'Quality Engineer II from January 2023 to October 2026. He engineered 100+ automated UI and REST API tests with Playwright and TypeScript, used Claude to speed up test creation and find coverage gaps, built the /heal skill and a quality dashboard fed by AWS S3 test results, moved regression into overnight CI/CD runs, added 15+ Checkly checks with Slack alerts, and mentored 4+ engineers.',
     ['gf-ci', 'ai-use', 'laid-off']);
   e('gf-ci', 'work', 'How did John improve CI/CD at GoFundMe?',
