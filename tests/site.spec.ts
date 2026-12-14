@@ -148,18 +148,6 @@ test.describe('interactive bits', () => {
     await expect(fact).toHaveText(/^I(\s|')/);
   });
 
-  test('the scoreboard reaches 5/5 as you scroll the page', async ({ page }) => {
-    await page.goto('/');
-    const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    for (let y = 0; y <= height; y += 500) {
-      await page.evaluate((top) => window.scrollTo(0, top), y);
-      await page.waitForTimeout(120);
-    }
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await page.waitForTimeout(200);
-    await expect(page.locator('#scoreText')).toContainText('5/5 passing', { timeout: 5_000 });
-  });
-
   test('reduced motion shows the finished state straight away', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
@@ -186,6 +174,11 @@ test.describe('writing page', () => {
 });
 
 test.describe('ask the bot', () => {
+  // These tests check the scripted bot, so turn the live AI off. An empty ASK_API means scripted only.
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => { (window as any).ASK_API = ''; });
+  });
+
   test('opens, answers a starter question and offers related ones', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/');

@@ -1,0 +1,2 @@
+﻿# The generated knowledge file must always use LF line endings, or the build check fails on Windows.
+worker/src/knowledge.mjs text eol=lf

@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkReply, run } from '../../scripts/eval.mjs';
 import { startBot } from './mock-bots.mjs';
+import { fileURLToPath } from 'node:url';
 
-const casesFile = new URL('../../evals/cases.json', import.meta.url).pathname;
+// fileURLToPath gives a real path on Windows too (".pathname" gives "/C:/..." there).
+const casesFile = fileURLToPath(new URL('../../evals/cases.json', import.meta.url));
 const quiet = () => {};
 
 test('checkReply enforces include, includeAny and exclude (case-insensitive)', () => {

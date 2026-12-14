@@ -199,14 +199,6 @@ h2{font-size:clamp(1.9rem,3.8vw,2.7rem);line-height:1.08;letter-spacing:-.025em;
 footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 .joke{color:var(--muted)}
 
-/* scroll scoreboard */
-.score{position:fixed;left:16px;bottom:16px;z-index:10;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:var(--ink);color:var(--term-text);border:2px solid var(--gold);font-family:var(--mono);font-size:.8rem;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);text-decoration:none}
-.score .mark{color:var(--term-pass)}
-.score.done{background:var(--term-pass);color:#06251a;border-color:#06251a;font-weight:700}
-.score.done .mark{color:#06251a}
-.score{opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
-.score.show{opacity:1;transform:none;pointer-events:auto}
-.score.pop{animation:pop .45s}
 @keyframes pop{40%{transform:scale(1.12)}}
 
 [hidden]{display:none!important}
@@ -292,8 +284,8 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .ln,.btn,.chip,.tbtn,.res,.bug,.node::after,.node i,.write,.score{transition:none}
-  .term.shake,.score.pop,.die.rolling{animation:none}
+  .ln,.btn,.chip,.tbtn,.res,.bug,.node::after,.node i,.write{transition:none}
+  .term.shake,.die.rolling{animation:none}
 }
 
 /* ask the bot */
@@ -405,7 +397,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     </div>
   </div>
 
-  <section id="results" class="band" data-test aria-labelledby="results-h">
+  <section id="results" class="band" aria-labelledby="results-h">
   <div class="wrap">
     <h2 id="results-h">What I've delivered</h2>
     <p class="sub">Measured results from my last four roles.</p>
@@ -451,7 +443,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     </ul>
   </div></section>
 
-  <section id="projects" class="band alt" data-test aria-labelledby="projects-h">
+  <section id="projects" class="band alt" aria-labelledby="projects-h">
   <div class="wrap">
     <h2 id="projects-h">How I work with AI</h2>
     <p class="sub">I use AI to remove the slow parts of testing. I still review everything that ships.</p>
@@ -481,7 +473,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     </article>
   </div></section>
 
-  <section id="experience" class="band" data-test aria-labelledby="exp-h">
+  <section id="experience" class="band" aria-labelledby="exp-h">
   <div class="wrap">
     <h2 id="exp-h">Experience</h2>
     <p class="sub">From mobile game testing to leading QA in a state health exchange.</p>
@@ -585,7 +577,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     </div>
   </div></section>
 
-  <section id="skills" class="band mint" data-test aria-labelledby="skills-h">
+  <section id="skills" class="band mint" aria-labelledby="skills-h">
   <div class="wrap">
     <h2 id="skills-h">Tools I use</h2>
     <p class="sub">B.S. in Applied Physics, California State University San Marcos, with a minor in Mathematics.</p>
@@ -629,7 +621,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   </div>
 </section>
 
-<section class="contact" id="contact" data-test aria-labelledby="contact-h">
+<section class="contact" id="contact" aria-labelledby="contact-h">
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 C200 64 420 4 700 30 S1160 62 1440 22 V60 H0Z" fill="#FBF3E2"/></svg>
   <div class="wrap">
     <h2 id="contact-h">Let's talk about your test suite.</h2>
@@ -647,7 +639,6 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   <span>John Winterhouse, Colorado. <span class="joke">Works on my machine. Tested on yours, too.</span></span>
   <span><a href="https://github.com/MrWinterhouse/hire-me/actions/workflows/tests.yml"><img src="https://github.com/MrWinterhouse/hire-me/actions/workflows/tests.yml/badge.svg" alt="Status of the automated tests that run on this site"></a></span>
 </footer></div>
-<a class="score" id="score" href="#contact" role="status" aria-live="polite"><span class="mark" aria-hidden="true">✔</span><span id="scoreText">0/5 sections passing</span></a>
 
 <button class="ask-launch" id="askLaunch" type="button" aria-expanded="false" aria-controls="askPanel">Ask about John</button>
 <section class="ask-panel" id="askPanel" role="dialog" aria-labelledby="askTitle" hidden>
@@ -662,7 +653,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 </section>
 <script>
   /* Address of the AI Worker, for example https://john-hire-me-bot.YOUR-NAME.workers.dev/chat . Leave empty to use the scripted bot only. */
-  window.ASK_API = window.ASK_API || "";
+  window.ASK_API = window.ASK_API ?? "https://john-hire-me-bot.winterhouse-dev.workers.dev/chat";
 </script>
 <script src="ask-data.js"></script>
 <script src="ask.js"></script>
@@ -740,41 +731,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
     else{timers.push(setTimeout(runHeal,900));}
   },false);
 
-  // scoreboard: sections pass as you scroll
-  var tests=[].slice.call(document.querySelectorAll('[data-test]'));
-  var seen={};var count=0;
-  var score=document.getElementById('score');
-  var scoreText=document.getElementById('scoreText');
-  function pass(el){
-    if(seen[el.id])return;
-    seen[el.id]=true;count++;
-    if(count===tests.length){
-      scoreText.textContent=count+'/'+tests.length+' passing. Ship it.';
-      score.classList.add('done');
-    }else{
-      scoreText.textContent=count+'/'+tests.length+' sections passing';
-    }
-    if(!reduce){score.classList.remove('pop');void score.offsetWidth;score.classList.add('pop');}
-    if(el.id==='results')countUp();
-  }
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        // a tall section on a phone can never be 30% visible, so also pass it once it fills 30% of the screen
-        var big=e.intersectionRect.height>=window.innerHeight*0.3;
-        if(e.isIntersecting&&(e.intersectionRatio>=0.3||big)){pass(e.target);io.unobserve(e.target);}
-      });
-    },{threshold:[0,0.05,0.1,0.15,0.2,0.25,0.3,0.4,0.5]});
-    tests.forEach(function(t){io.observe(t);});
-  }else{
-    tests.forEach(pass);
-  }
-
-  // show the scoreboard once the visitor has scrolled past the top of the page
-  function toggleScore(){score.classList.toggle('show',window.scrollY>360);}
-  window.addEventListener('scroll',toggleScore,{passive:true});toggleScore();
-
-  // numbers count up once
+  // numbers count up once, when the Results section scrolls into view
   function countUp(){
     if(reduce)return;
     [].slice.call(document.querySelectorAll('[data-to]')).forEach(function(b){
@@ -789,6 +746,20 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
       b.textContent='0'+suf;
       requestAnimationFrame(tick);
     });
+  }
+
+  var resultsSection=document.getElementById('results');
+  if(resultsSection){
+    if('IntersectionObserver' in window){
+      var countIo=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          // a tall section on a phone can never be 30% visible, so also count once it fills 30% of the screen
+          var big=e.intersectionRect.height>=window.innerHeight*0.3;
+          if(e.isIntersecting&&(e.intersectionRatio>=0.3||big)){countUp();countIo.disconnect();}
+        });
+      },{threshold:[0,0.1,0.2,0.3]});
+      countIo.observe(resultsSection);
+    }else{countUp();}
   }
 
   // roll for a fact

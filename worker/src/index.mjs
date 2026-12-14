@@ -57,7 +57,8 @@ export default {
       { role: 'user', content: check.message },
     ];
     try {
-      const out = await withTimeout(env.AI.run(env.MODEL || DEFAULT_MODEL, { messages, max_tokens: 350, temperature: 0.2 }), 15_000);
+      // enable_thinking: false stops Gemma 4 from spending its tokens on hidden reasoning, which left the visible reply empty.
+      const out = await withTimeout(env.AI.run(env.MODEL || DEFAULT_MODEL, { messages, max_tokens: 350, temperature: 0.2, chat_template_kwargs: { enable_thinking: false } }), 15_000);
       const reply = cleanReply(extractText(out));
       if (!reply) return json({ error: 'No safe answer available.' }, 502, origin);
       return json({ reply }, 200, origin);
