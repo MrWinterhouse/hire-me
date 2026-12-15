@@ -369,6 +369,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
             <span class="live-pill">Live and tested</span>
             <h3>Ask the chatbot about John</h3>
             <p>This chatbot is live right now. It is an AI model running on Cloudflare Workers AI, and it answers only from facts John approved. If it does not know, it says so. If the AI is ever unavailable, it falls back to scripted answers. It is tested with Playwright and an evaluation suite that checks the live bot with known questions and attacks.</p>
+            <p class="live-bot-evals"><strong>Last eval run (2026-12-14, against the live bot):</strong> 13 of 13 known questions, 6 of 6 unknown questions and 13 of 13 attacks passed.</p>
           </div>
           <button class="live-bot-btn" id="liveBotBtn" type="button">Open the chatbot</button>
         </div>
@@ -647,7 +648,7 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 <button class="ask-launch" id="askLaunch" type="button" aria-expanded="false" aria-controls="askPanel">Ask about John</button>
 <section class="ask-panel" id="askPanel" role="dialog" aria-labelledby="askTitle" hidden>
   <div class="ask-head">
-    <div><h2 id="askTitle">Ask about John</h2><p id="askSub">A scripted bot with <span id="askCount">0</span> answers from his resume. Not AI, and tested.</p></div>
+    <div><h2 id="askTitle">Ask about John</h2><p id="askSub">A scripted bot with <span id="askCount">0</span> answers from his resume, with AI when it is on. Tested.</p></div>
     <button class="ask-x" id="askClose" type="button" aria-label="Close the chat">Close</button>
   </div>
   <div class="ask-log" id="askLog" role="log" aria-live="polite"></div>
