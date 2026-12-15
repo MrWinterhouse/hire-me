@@ -10,3 +10,13 @@ binding = "AI"
 ALLOWED_ORIGINS = "https://mrwinterhouse.github.io"
 # Check the Workers AI model list and change this if the model is retired.
 MODEL = "@cf/google/gemma-4-26b-a4b-it"
+
+# Cloudflare's own rate limit for /chat: 10 questions per minute per visitor IP, per Cloudflare location.
+# A workers.dev address has no zone, so the dashboard rate limiting rule can't be used; this binding does the same job.
+[[ratelimits]]
+name = "CHAT_LIMIT"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 10
+period = 60

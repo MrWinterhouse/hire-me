@@ -129,14 +129,11 @@ test.describe('home page', () => {
 });
 
 test.describe('interactive bits', () => {
-  test('the terminal fails, heals, breaks again and heals again', async ({ page }) => {
+  test('the page shows the live chatbot card, and its button opens the chat', async ({ page }) => {
     await page.goto('/');
-    const chip = page.locator('#chip');
-    await expect(chip).toHaveText('all passing', { timeout: 15_000 });
-    await page.getByRole('button', { name: 'Break a test' }).click();
-    await expect(chip).toHaveText('1 failing', { timeout: 10_000 });
-    await page.getByRole('button', { name: 'Run /heal' }).click();
-    await expect(chip).toHaveText('all passing', { timeout: 10_000 });
+    await expect(page.locator('#liveBot')).toContainText('Live and tested');
+    await page.getByRole('button', { name: 'Open the chatbot' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
   });
 
   test('the die reveals a fact about John', async ({ page }) => {
@@ -148,13 +145,6 @@ test.describe('interactive bits', () => {
     await expect(fact).toHaveText(/^I(\s|')/);
   });
 
-  test('reduced motion shows the finished state straight away', async ({ browser }) => {
-    const context = await browser.newContext({ reducedMotion: 'reduce' });
-    const page = await context.newPage();
-    await page.goto('/');
-    await expect(page.locator('#chip')).toHaveText('all passing', { timeout: 3_000 });
-    await context.close();
-  });
 });
 
 test.describe('writing page', () => {

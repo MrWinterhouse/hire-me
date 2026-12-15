@@ -45,6 +45,10 @@ export default {
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
     if (!perMinute(ip) || !perDay(ip)) return json({ error: 'Too many questions. Please wait a minute and try again.' }, 429, origin);
+    // Cloudflare's rate limit (see wrangler.toml). It is the stronger check, because each Worker instance above keeps its own count.
+    if (env.CHAT_LIMIT && !(await env.CHAT_LIMIT.limit({ key: ip })).success) {
+      return json({ error: 'Too many questions. Please wait a minute and try again.' }, 429, origin);
+    }
 
     let body;
     try { body = await request.json(); } catch { return json({ error: 'Send a JSON body.' }, 400, origin); }
