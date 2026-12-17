@@ -129,11 +129,12 @@ test.describe('home page', () => {
 });
 
 test.describe('interactive bits', () => {
-  test('the page shows the live chatbot card, and its button opens the chat', async ({ page }) => {
+  test('the chatbot is embedded on the page and greets without a click', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('#liveBot')).toContainText('Live and tested');
-    await page.getByRole('button', { name: 'Open the chatbot' }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.locator('.chat-embed')).toContainText('Live and tested');
+    await expect(page.locator('#askPanel')).toBeVisible();
+    await expect(page.locator('#askLog .msg.bot').first()).toContainText('Hi, I am');
+    await expect(page.getByRole('button', { name: 'Ask about John' })).toHaveCount(0);
   });
 
   test('the die reveals a fact about John', async ({ page }) => {
@@ -172,8 +173,7 @@ test.describe('ask the bot', () => {
   test('opens, answers a starter question and offers related ones', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('/');
-    await page.getByRole('button', { name: 'Ask about John' }).click();
-    await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(page.locator('#askPanel')).toBeVisible();
     await page.locator('#askChips .chip-q', { hasText: 'Why should we hire John?' }).click();
     await expect(page.locator('#askLog .msg.bot').last()).toContainText('builds automation, keeps it healthy');
     await expect(page.locator('#askChips .chip-q').first()).toBeVisible();
@@ -182,7 +182,6 @@ test.describe('ask the bot', () => {
 
   test('answers typed questions, including different wording', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Ask about John' }).click();
     const cases: [string, string][] = [
       ['do you know sql', 'PostgreSQL'],
       ['when can he start', 'Right away'],
@@ -199,7 +198,6 @@ test.describe('ask the bot', () => {
 
   test('says it does not know instead of making something up', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Ask about John' }).click();
     await page.locator('#askInput').fill('what is the weather on mars');
     await page.locator('#askInput').press('Enter');
     const last = page.locator('#askLog .msg.bot').last();
@@ -209,7 +207,6 @@ test.describe('ask the bot', () => {
 
   test('does not run HTML typed into it', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Ask about John' }).click();
     await page.locator('#askInput').fill('<img src=x onerror=window.__pwned=1>');
     await page.locator('#askInput').press('Enter');
     await expect(page.locator('#askLog .msg.you').last()).toContainText('<img src=x');
@@ -251,7 +248,6 @@ test.describe('ask the bot', () => {
 
   test('browse list shows every question and works on a phone-sized screen', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Ask about John' }).click();
     const total = await page.evaluate(() => (window as any).AskJohn.data.length);
     await page.getByText('Browse all questions').click();
     await expect(page.locator('#askList .browse-q')).toHaveCount(total);
@@ -261,14 +257,6 @@ test.describe('ask the bot', () => {
     expect(overflow).toBe(false);
   });
 
-  test('closes with Escape and returns focus to the button', async ({ page }) => {
-    await page.goto('/');
-    const btn = page.getByRole('button', { name: 'Ask about John' });
-    await btn.click();
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog')).toBeHidden();
-    await expect(btn).toBeFocused();
-  });
 });
 
 test.describe('ask the bot with the AI turned on', () => {
@@ -278,7 +266,6 @@ test.describe('ask the bot with the AI turned on', () => {
   });
   async function openAndAsk(page: any, q: string) {
     await page.goto('/');
-    await page.getByRole('button', { name: 'Ask about John' }).click();
     await page.locator('#askInput').fill(q);
     await page.locator('#askInput').press('Enter');
   }
@@ -304,7 +291,6 @@ test.describe('ask the bot with the AI turned on', () => {
   test('says it is an AI in the header and the greeting', async ({ page }) => {
     await page.route(API, (route) => route.fulfill({ json: { reply: 'ok' } }));
     await page.goto('/');
-    await page.getByRole('button', { name: 'Ask about John' }).click();
     await expect(page.locator('#askSub')).toContainText('AI answers limited to facts');
     await expect(page.locator('#askLog .msg.bot').first()).toContainText('AI assistant');
   });
@@ -383,7 +369,6 @@ test.describe('ask the bot with the AI turned on', () => {
     let called = false;
     await page.route('**/chat', (route) => { called = true; route.abort(); });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Ask about John' }).click();
     await expect(page.locator('#askSub')).toContainText('scripted bot');
     expect(called).toBe(false);
   });

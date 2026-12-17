@@ -326,7 +326,12 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 .live-bot p{margin:0;line-height:1.5}
 .live-pill{display:inline-block;padding:2px 12px;border:2px solid var(--ink);border-radius:99px;background:var(--pass);font-weight:700;font-size:.85rem}
 .live-bot-btn{font:700 1rem var(--sans);background:var(--ember);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:12px 22px;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
-.live-bot-btn:focus-visible{outline:3px solid var(--ember);outline-offset:3px}</style>
+.live-bot-btn:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.chat-embed{display:flex;flex-direction:column;gap:12px;align-items:stretch;min-width:0}
+.chat-embed .live-pill{align-self:flex-start}
+.chat-embed .ask-panel{position:relative;top:auto;right:auto;bottom:auto;left:auto;z-index:auto;width:100%;height:520px;max-height:none;box-shadow:7px 7px 0 var(--ember)}
+.chat-embed .live-bot-evals{font-size:.9rem;margin:0}
+@media (max-width:560px){.chat-embed .ask-panel{height:480px}}</style>
 </head>
 <body>
 
@@ -364,14 +369,18 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
           </div>
         </div>
 
-        <div class="live-bot" id="liveBot">
-          <div class="live-bot-text">
-            <span class="live-pill">Live and tested</span>
-            <h3>Ask the chatbot about John</h3>
-            <p>This chatbot is live right now. It is an AI model running on Cloudflare Workers AI, and it answers only from facts John approved. If it does not know, it says so. If the AI is ever unavailable, it falls back to scripted answers. It is tested with Playwright and an evaluation suite that checks the live bot with known questions and attacks.</p>
-            <p class="live-bot-evals"><strong>Last eval run (2026-12-14, against the live bot):</strong> 13 of 13 known questions, 6 of 6 unknown questions and 13 of 13 attacks passed.</p>
-          </div>
-          <button class="live-bot-btn" id="liveBotBtn" type="button">Open the chatbot</button>
+        <div class="chat-embed">
+          <span class="live-pill">Live and tested</span>
+          <section class="ask-panel" id="askPanel" aria-labelledby="askTitle">
+            <div class="ask-head">
+              <div><h2 id="askTitle">Ask about John</h2><p id="askSub">A scripted bot with <span id="askCount">0</span> answers from his resume, with AI when it is on. Tested.</p></div>
+            </div>
+            <div class="ask-log" id="askLog" role="log" aria-live="polite"></div>
+            <div class="ask-chips" id="askChips"></div>
+            <details class="ask-browse" id="askBrowse"><summary>Browse all questions</summary><div class="ask-list" id="askList"></div></details>
+            <form class="ask-form" id="askForm"><input id="askInput" type="text" autocomplete="off" placeholder="Ask a question" aria-label="Your question"><button type="submit">Send</button></form>
+          </section>
+          <p class="live-bot-evals"><strong>Last eval run (2026-12-14, against the live bot):</strong> 13 of 13 known questions, 6 of 6 unknown questions and 13 of 13 attacks passed.</p>
         </div>
       </div>
     </main>
@@ -657,17 +666,6 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
   <span><a href="https://github.com/MrWinterhouse/hire-me/actions/workflows/tests.yml"><img src="https://github.com/MrWinterhouse/hire-me/actions/workflows/tests.yml/badge.svg" alt="Status of the automated tests that run on this site"></a></span>
 </footer></div>
 
-<button class="ask-launch" id="askLaunch" type="button" aria-expanded="false" aria-controls="askPanel">Ask about John</button>
-<section class="ask-panel" id="askPanel" role="dialog" aria-labelledby="askTitle" hidden>
-  <div class="ask-head">
-    <div><h2 id="askTitle">Ask about John</h2><p id="askSub">A scripted bot with <span id="askCount">0</span> answers from his resume, with AI when it is on. Tested.</p></div>
-    <button class="ask-x" id="askClose" type="button" aria-label="Close the chat">Close</button>
-  </div>
-  <div class="ask-log" id="askLog" role="log" aria-live="polite"></div>
-  <div class="ask-chips" id="askChips"></div>
-  <details class="ask-browse" id="askBrowse"><summary>Browse all questions</summary><div class="ask-list" id="askList"></div></details>
-  <form class="ask-form" id="askForm"><input id="askInput" type="text" autocomplete="off" placeholder="Ask a question" aria-label="Your question"><button type="submit">Send</button></form>
-</section>
 <script>
   /* Address of the AI Worker, for example https://john-hire-me-bot.YOUR-NAME.workers.dev/chat . Leave empty to use the scripted bot only. */
   window.ASK_API = window.ASK_API ?? "https://john-hire-me-bot.winterhouse-dev.workers.dev/chat";
@@ -679,9 +677,6 @@ footer{padding:28px 0 88px;color:var(--muted);font-size:.9rem}
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // "Ask about John" button in the page body opens the chat window
-  var liveBtn=document.getElementById('liveBotBtn');
-  if(liveBtn){liveBtn.addEventListener('click',function(){var l=document.getElementById('askLaunch');if(l)l.click();});}
   // numbers count up once, when the Results section scrolls into view
   function countUp(){
     if(reduce)return;

@@ -54,16 +54,14 @@
   window.AskJohn = { data: DATA, match: match, byId: byId };
 
   /* ---------- Interface ---------- */
-  var launcher = document.getElementById('askLaunch');
   var panel = document.getElementById('askPanel');
-  if (!launcher || !panel) return;
+  if (!panel) return;
 
   var log = document.getElementById('askLog');
   var form = document.getElementById('askForm');
   var input = document.getElementById('askInput');
   var chips = document.getElementById('askChips');
   var browse = document.getElementById('askBrowse');
-  var closeBtn = document.getElementById('askClose');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var API = window.ASK_API || '';
   var history = [];
@@ -171,25 +169,9 @@
     });
   }
 
-  function open() {
-    panel.hidden = false;
-    launcher.setAttribute('aria-expanded', 'true');
-    launcher.classList.add('open');
-    if (!log.children.length) {
-      say(API ? 'Hi, I am an AI assistant that only answers from facts about John. Ask about his experience, skills, results or availability, or pick a question below.' : 'Hi, I am a scripted bot. Ask me about John\'s experience, skills, results or availability, or pick a question below.', 'bot');
-      setChips(STARTERS);
-    }
-    input.focus();
-  }
-  function close() {
-    panel.hidden = true;
-    launcher.setAttribute('aria-expanded', 'false');
-    launcher.classList.remove('open');
-    launcher.focus();
-  }
-  launcher.addEventListener('click', function () { if (panel.hidden) open(); else close(); });
-  closeBtn.addEventListener('click', close);
-  panel.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') close(); });
+  // The chat is embedded on the page, so greet once when it loads.
+  say(API ? 'Hi, I am an AI assistant that only answers from facts about John. Ask about his experience, skills, results or availability, or pick a question below.' : 'Hi, I am a scripted bot. Ask me about John\'s experience, skills, results or availability, or pick a question below.', 'bot');
+  setChips(STARTERS);
   form.addEventListener('submit', function (ev) { ev.preventDefault(); ask(input.value); });
 
   /* Browse list, grouped by category. */
